@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f172a">
+<title>Blockade Arena</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg-decor" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">B</span>
+    <div class="brand-text">
+      <span class="brand-name">Blockade Arena</span>
+      <span class="brand-tag">race · block · outsmart</span>
+    </div>
+  </div>
+  <div class="conn" id="conn-ind">
+    <span class="conn-dot" id="conn-dot"></span>
+    <span id="conn-label">connecting…</span>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home" class="screen active">
+    <div class="home-card">
+      <h1 class="home-title">Outmaneuver your opponent</h1>
+      <p class="home-sub">Race your pawn across the board while placing walls to slow your rival — just don't trap yourself.</p>
+
+      <div class="field">
+        <label for="input-name">Your name</label>
+        <input id="input-name" maxlength="16" placeholder="Player" autocomplete="off">
+      </div>
+
+      <div class="mode-row">
+        <label class="mode-opt">
+          <input type="radio" name="mode" value="classic" checked>
+          <span><b>Classic</b><small>9×9 · 10 walls each</small></span>
+        </label>
+        <label class="mode-opt">
+          <input type="radio" name="mode" value="blitz">
+          <span><b>Blitz</b><small>7×7 · 5 walls each</small></span>
+        </label>
+      </div>
+
+      <button class="btn btn-primary btn-big" id="btn-quick">
+        <span class="btn-icon">⚔</span> Quick Match
+      </button>
+      <div class="or-divider"><span>or</span></div>
+
+      <div class="row-2">
+        <button class="btn btn-secondary" id="btn-create">Create Room</button>
+        <div class="join-wrap">
+          <input id="input-code" maxlength="4" placeholder="CODE" autocomplete="off">
+          <button class="btn btn-secondary" id="btn-join">Join</button>
+        </div>
+      </div>
+      <p class="hint" id="home-hint"></p>
+    </div>
+  </section>
+
+  <!-- ============ LOBBY ============ -->
+  <section id="screen-lobby" class="screen">
+    <div class="lobby-card">
+      <div class="lobby-code">
+        <span class="label">Room code</span>
+        <span class="code" id="lobby-code">----</span>
+        <button class="btn btn-ghost" id="btn-copy-code">Copy</button>
+      </div>
+      <div class="lobby-meta">
+        <span class="chip" id="lobby-mode"></span>
+        <span class="chip" id="lobby-status"></span>
+      </div>
+      <ul class="player-list" id="player-list"></ul>
+      <div class="lobby-actions">
+        <button class="btn btn-primary" id="btn-start">Start Game</button>
+        <button class="btn btn-secondary" id="btn-leave">Leave</button>
+      </div>
+      <p class="hint" id="lobby-hint"></p>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="screen-game" class="screen">
+    <div class="game-head">
+      <div class="player-chip" id="chip-A"></div>
+      <div class="vs-badge">VS</div>
+      <div class="player-chip" id="chip-B"></div>
+    </div>
+
+    <div class="game-body">
+      <div class="board-wrap" id="board-wrap">
+        <div class="board-frame" id="board-frame"></div>
+        <div class="board-frame-labels">
+          <div class="goal-label top" id="goal-top"></div>
+          <div class="goal-label bottom" id="goal-bottom"></div>
+        </div>
+        <div class="turn-banner" id="turn-banner"></div>
+        <div class="winner-overlay" id="winner-overlay">
+          <div class="winner-box">
+            <div class="winner-emoji" id="winner-emoji">🏆</div>
+            <h2 id="winner-text">You win!</h2>
+            <p class="hint" id="winner-reason"></p>
+            <div class="row-2">
+              <button class="btn btn-primary" id="btn-rematch">Rematch</button>
+              <button class="btn btn-secondary" id="btn-newgame">Leave Room</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="toolbox">
+          <div class="panel-title">Tool</div>
+          <div class="tools">
+            <button class="tool-btn" id="tool-move" data-tool="move">Move</button>
+            <button class="tool-btn" id="tool-wall" data-tool="wall">Wall</button>
+          </div>
+          <div class="wall-count">
+            <span class="dot dot-A"></span> <span id="walls-A">10</span>
+            <span class="dot dot-B"></span> <span id="walls-B">10</span>
+          </div>
+          <button class="btn btn-ghost btn-full" id="btn-flip">Flip Board</button>
+          <button class="btn btn-ghost btn-full" id="btn-leave-game">Leave</button>
+        </div>
+        <div class="chatbox">
+          <div class="panel-title">Chat</div>
+          <div class="chat-log" id="chat-log"></div>
+          <div class="chat-input-row">
+            <input id="chat-input" maxlength="200" placeholder="Say something…">
+            <button class="btn btn-secondary" id="chat-send">Send</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<script src="/engine.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

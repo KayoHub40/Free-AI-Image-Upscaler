@@ -1,0 +1,14 @@
+{
+  "name": "blockade-arena",
+  "version": "1.0.0",
+  "description": "Online multiplayer Quoridor-style board game - race across the board and block your opponent with barricades",
+  "main": "server/index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}
