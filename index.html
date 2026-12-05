@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ===== BRAND: change the brand name here, in BRAND (first line of the main <script>) and in the footer/logo text ===== -->
+<title>Free AI Image Upscaler: Enlarge Photos 2x &amp; 4x | PixelBoost</title>
+<meta name="description" content="Enlarge photos 2x or 4x with this free AI image upscaler. No sign up, no watermark, and 100% private in-browser processing — your images never leave your device.">
+
+<!-- CHANGE THIS to your real production URL before going live -->
+<link rel="canonical" href="https://www.example.com/">
+
+<meta name="theme-color" content="#4F46E5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0F19" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<!-- ===== Open Graph ===== -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PixelBoost">
+<meta property="og:title" content="Free AI Image Upscaler: Enlarge Photos 2x and 4x Without Losing Quality">
+<meta property="og:description" content="Enlarge photos 2x or 4x with this free AI image upscaler. No sign up, no watermark, 100% private — your images never leave your device.">
+<!-- CHANGE THIS to your real OG image URL -->
+<meta property="og:url" content="https://www.example.com/">
+<meta property="og:image" content="https://www.example.com/og-image.png">
+<meta property="og:locale" content="en_US">
+
+<!-- ===== Twitter Card ===== -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free AI Image Upscaler: Enlarge Photos 2x and 4x Without Losing Quality">
+<meta name="twitter:description" content="Enlarge photos 2x or 4x with this free AI image upscaler. No sign up, no watermark, 100% private in-browser processing.">
+<meta name="twitter:image" content="https://www.example.com/og-image.png">
+
+<!-- ===== Favicon (inline SVG data URI) ===== -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234F46E5'/%3E%3Cpath d='M8 21h5v4H8zM13.5 15.5h5V25h-5zM19 10h5v15h-5z' fill='%23fff'/%3E%3Cpath d='M19 10h5v3h-5z' fill='%2306B6D4'/%3E%3C/svg%3E">
+
+<!-- ===== Fonts ===== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+
+<!-- ===== Structured data: WebApplication + FAQPage (matches visible FAQ word for word) ===== -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PixelBoost",
+  "alternateName": "Free AI Image Upscaler",
+  "description": "A free AI image upscaler that enlarges photos 2x and 4x entirely inside your browser. No sign up, no watermark, 100% private.",
+  "url": "https://www.example.com/",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript and a modern web browser",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is this image upscaler free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. PixelBoost is a free photo enhancer with no sign-up, no watermark and no daily limits. Every feature on this page — 2x and 4x upscaling, all three engines and every export format — is free to use for as long as you like." } },
+    { "@type": "Question", "name": "Are my images uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Your image is decoded and processed entirely inside your browser. Nothing is ever uploaded to a server, and no copy of your photo is stored or seen by us." } },
+    { "@type": "Question", "name": "What is the maximum image size?", "acceptedAnswer": { "@type": "Answer", "text": "Files up to 10 MB are accepted. For safety, AI 2x mode accepts inputs up to 2000 x 2000 px and AI 4x mode up to 1000 x 1000 px. Classic mode allows outputs up to 8000 x 8000 px, and you can auto-resize any oversized image with one click." } },
+    { "@type": "Question", "name": "What's the difference between Fast AI, Best AI and Classic?", "acceptedAnswer": { "@type": "Answer", "text": "Fast AI uses the lightweight ESRGAN Slim neural network and is the quickest option. Best AI uses the heavier ESRGAN Medium model for finer texture and is slower but sharper. Classic skips AI entirely and uses step-wise resampling with an unsharp mask, so it runs instantly and works with no internet connection." } },
+    { "@type": "Question", "name": "Does it add a watermark?", "acceptedAnswer": { "@type": "Answer", "text": "Never. Downloads are clean, full-resolution files with no watermark, badge or attribution baked into the pixels." } },
+    { "@type": "Question", "name": "Why is the first upscale slower?", "acceptedAnswer": { "@type": "Answer", "text": "The first run has to download the TensorFlow.js runtime and the neural network weights, which can be a few tens of megabytes. Those files are cached by your browser, so every upscale after the first one starts almost immediately." } },
+    { "@type": "Question", "name": "Can I upscale photos on my phone?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. PixelBoost runs in any modern mobile browser, including Safari on iPhone and Chrome on Android, and supports touch on the comparison slider. Very large 4x jobs are slower on phones, so 2x or Fast AI is recommended there." } },
+    { "@type": "Question", "name": "Which formats are supported?", "acceptedAnswer": { "@type": "Answer", "text": "You can upload JPG, JPEG, PNG, WebP, BMP and animated GIF (the first frame is used). Results export as PNG, JPG or WebP, and transparency is preserved when you export to PNG or WebP." } },
+    { "@type": "Question", "name": "Can it fix blurry photos?", "acceptedAnswer": { "@type": "Answer", "text": "It can sharpen and unblur image detail that is faint but still present, because an AI image enlarger predicts plausible texture from what remains. It cannot recover subject motion, focus or camera shake that destroyed the detail in the first place." } },
+    { "@type": "Question", "name": "Does it work offline?", "acceptedAnswer": { "@type": "Answer", "text": "After the first successful AI run the scripts and model are cached, so you can keep upscaling without a connection. Classic mode needs no download at all and works offline from the moment the page loads." } }
+  ]
+}
+</script>
+
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --brand:#4F46E5; --brand-2:#06B6D4;
+  --bg:#FAFAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#64748B; --border:#E2E8F0;
+  --success:#10B981; --danger:#EF4444; --warning:#F59E0B;
+  --on-brand:#FFFFFF;
+  --grid-line:rgba(79,70,229,.06);
+  --glow-a:rgba(79,70,229,.20); --glow-b:rgba(6,182,212,.16);
+  --ad-bg:rgba(15,23,42,.035);
+  --shadow-1:0 1px 2px rgba(15,23,42,.04);
+  --shadow-2:0 8px 24px rgba(15,23,42,.06);
+  --shadow-pop:0 10px 30px rgba(15,23,42,.12);
+  --r-sm:8px; --r-md:12px; --r-lg:16px;
+  --font-display:"Plus Jakarta Sans","Inter",system-ui,-apple-system,Segoe UI,sans-serif;
+  --font-body:"Inter",system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+  --maxw:1200px;
+}
+[data-theme="dark"]{
+  --bg:#0B0F19; --surface:#121826; --text:#E5E7EB; --muted:#94A3B8; --border:#1F2937;
+  --grid-line:rgba(6,182,212,.08);
+  --glow-a:rgba(79,70,229,.34); --glow-b:rgba(6,182,212,.20);
+  --ad-bg:rgba(255,255,255,.045);
+  --shadow-1:0 1px 2px rgba(0,0,0,.4);
+  --shadow-2:0 8px 24px rgba(0,0,0,.35);
+  --shadow-pop:0 10px 30px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:var(--font-body);font-size:1rem;line-height:1.65;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0 0 .5em}
+h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.06}
+h2{font-size:clamp(1.5rem,3.5vw,2.25rem)}
+h3{font-size:clamp(1.05rem,1.6vw,1.25rem);font-weight:700}
+p{margin:0 0 1em}
+a{color:var(--brand);text-decoration-thickness:1px;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:4px}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:20px}
+@media(min-width:768px){.wrap{padding-inline:32px}}
+.micro{
+  font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-family:var(--font-body);
+}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:12px;top:-60px;background:var(--brand);color:#fff;padding:10px 14px;border-radius:0 0 8px 8px;z-index:200;transition:top .15s}
+.skip:focus{top:0}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  font-family:var(--font-body);font-size:.95rem;font-weight:600;
+  padding:.72em 1.2em;border-radius:var(--r-md);border:1px solid transparent;
+  cursor:pointer;background:var(--surface);color:var(--text);
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease;
+  text-decoration:none;white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-pop)}
+.btn:active{transform:translateY(0)}
+.btn-primary{
+  background:linear-gradient(120deg,var(--brand),var(--brand-2));
+  color:var(--on-brand);box-shadow:0 6px 18px rgba(79,70,229,.28);
+}
+.btn-primary:hover{box-shadow:0 12px 26px rgba(79,70,229,.36)}
+.btn-ghost{background:transparent;border-color:var(--border);color:var(--text)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn-lg{padding:.95em 1.6em;font-size:1.05rem;width:100%;border-radius:var(--r-md)}
+.btn-sm{padding:.45em .8em;font-size:.85rem;border-radius:var(--r-sm)}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+.btn svg{flex:none}
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:80;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{display:flex;align-items:center;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:var(--font-display);font-weight:800;font-size:1.12rem;letter-spacing:-.03em}
+.logo svg{flex:none}
+.logo b{background:linear-gradient(100deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.nav{margin-left:auto;display:flex;align-items:center;gap:4px}
+.nav a{
+  color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;
+  padding:.5em .8em;border-radius:var(--r-sm);transition:color .15s,background .15s;
+}
+.nav a:hover{color:var(--text);background:color-mix(in srgb,var(--text) 6%,transparent)}
+.header-actions{display:flex;align-items:center;gap:8px}
+.icon-btn{
+  width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:var(--r-sm);border:1px solid var(--border);background:var(--surface);
+  color:var(--text);cursor:pointer;transition:border-color .15s,transform .15s;
+}
+.icon-btn:hover{border-color:var(--brand);transform:translateY(-1px)}
+.nav-toggle{display:none}
+@media(max-width:900px){
+  .nav{
+    position:absolute;left:0;right:0;top:64px;flex-direction:column;align-items:stretch;
+    background:var(--surface);border-bottom:1px solid var(--border);padding:10px 20px 16px;
+    gap:2px;box-shadow:var(--shadow-2);display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.75em .6em;font-size:1rem}
+  .nav .btn{margin-top:8px}
+  .nav-toggle{display:inline-flex}
+  .header-cta{display:none}
+}
+
+/* ============================================================
+   AD SLOTS  (label + reserved space, zero CLS)
+   ============================================================ */
+.ad-slot{display:flex;flex-direction:column;align-items:center;gap:4px;margin:18px auto}
+.ad-slot.is-collapsed{display:none!important}
+.ad-label{
+  font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  opacity:.75;font-weight:600;
+}
+.ad-frame{
+  display:flex;align-items:center;justify-content:center;
+  width:var(--ad-w,300px);min-height:var(--ad-h,250px);
+  background:var(--ad-bg);border:1px dashed color-mix(in srgb,var(--border) 80%,transparent);
+  border-radius:var(--r-sm);overflow:hidden;position:relative;
+}
+.ad-frame iframe{border:0;display:block;width:100%;height:100%}
+.ad-frame .ad-note{font-size:.75rem;color:var(--muted);text-align:center;padding:8px;max-width:34ch}
+.ad-a .ad-frame{--ad-w:320px;--ad-h:50px}
+@media(min-width:768px){.ad-a .ad-frame{--ad-w:728px;--ad-h:90px}}
+.ad-a{margin-top:14px;margin-bottom:6px}
+.ad-b .ad-frame{--ad-w:300px;--ad-h:250px}
+.ad-d .ad-frame{--ad-w:300px;--ad-h:250px}
+@media(min-width:768px){.ad-d .ad-frame{--ad-w:468px;--ad-h:60px}}
+/* processing glow on Slot B (position never changes) */
+.ad-slot.is-live .ad-frame{
+  border-style:solid;border-color:color-mix(in srgb,var(--brand) 45%,transparent);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 12%,transparent);
+  transition:box-shadow .4s ease,border-color .4s ease;
+}
+.ad-c .ad-frame{--ad-w:100%;--ad-h:auto;min-height:0;border:0;background:transparent}
+.ad-c .native-card{
+  width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:16px 18px;box-shadow:var(--shadow-1);min-height:120px;
+}
+.native-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.tag-sponsored{
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;
+  background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand);
+  padding:3px 8px;border-radius:999px;
+}
+/* Slot E lives in a real right gutter: on very wide screens the content column
+   is narrowed and the page reserves 190px on the right, so the 160x600 unit
+   never overlaps text. It behaves like a sticky sidebar (pinned at top:100px)
+   and, below 1400px, is not rendered at all. */
+#skyscraper-rail{display:none}
+@media(min-width:1400px){
+  body{padding-right:190px}
+  /* keep the sticky header and footer full-bleed while the content column
+     shifts left to open the ad rail gutter */
+  .site-header,.site-footer{margin-right:-190px;padding-right:190px}
+  .wrap{max-width:1160px}
+  #skyscraper-rail{
+    display:block;position:fixed;top:100px;right:24px;width:160px;z-index:6;
+  }
+  #skyscraper-rail .ad-slot{margin:0}
+  #skyscraper-rail .ad-frame{--ad-w:160px;--ad-h:600px}
+}
+
+/* ============================================================
+   HERO + WORKBENCH
+   ============================================================ */
+.hero{position:relative;padding:34px 0 44px;overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:-20% -10% auto -10%;height:640px;pointer-events:none;
+  background:
+    radial-gradient(48% 55% at 18% 8%,var(--glow-a),transparent 70%),
+    radial-gradient(45% 50% at 82% 0%,var(--glow-b),transparent 72%);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px);
+  background-size:40px 40px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 55%,transparent 100%);
+}
+.hero .wrap{position:relative;z-index:1}
+.hero-copy{max-width:44ch}
+.hero h1{margin-bottom:.28em}
+.hero h1 .grad{background:linear-gradient(100deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:clamp(1rem,1.4vw,1.13rem);color:var(--muted);max-width:52ch}
+.trust{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 0;padding:0;list-style:none}
+.trust li{display:flex;align-items:center;gap:7px;font-size:.86rem;font-weight:500;color:var(--muted)}
+.trust svg{color:var(--success);flex:none}
+.workbench{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:56px;margin-top:26px;align-items:start;
+}
+@media(min-width:1024px){
+  .workbench{grid-template-columns:minmax(0,65fr) minmax(0,35fr);gap:32px}
+}
+/* Mobile: keep Slot B a clear 150px+ away from the download / upscale controls */
+@media(max-width:1023px){
+  .tool-body{padding-bottom:64px}
+  .side-col{padding-top:8px}
+}
+.tool-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  box-shadow:var(--shadow-1),var(--shadow-2);overflow:hidden;position:relative;
+}
+/* ruler strip along the top edge of the card */
+.ruler{
+  height:14px;position:relative;border-bottom:1px solid var(--border);
+  background:
+    repeating-linear-gradient(90deg,color-mix(in srgb,var(--brand) 45%,transparent) 0 1px,transparent 1px 8px) bottom/100% 5px no-repeat,
+    repeating-linear-gradient(90deg,color-mix(in srgb,var(--brand) 70%,transparent) 0 1px,transparent 1px 40px) bottom/100% 10px no-repeat,
+    color-mix(in srgb,var(--brand) 4%,var(--surface));
+}
+.tool-body{padding:20px}
+@media(min-width:768px){.tool-body{padding:24px}}
+
+/* Drop zone */
+.dropzone{
+  width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  min-height:250px;padding:28px 18px;text-align:center;cursor:pointer;
+  background:color-mix(in srgb,var(--brand) 3%,var(--surface));
+  border:2px dashed color-mix(in srgb,var(--brand) 45%,var(--border));border-radius:var(--r-md);
+  color:var(--text);font-family:inherit;position:relative;overflow:hidden;
+  transition:border-color .2s,transform .2s,background .2s;
+}
+.dropzone::after{
+  content:"";position:absolute;inset:0;opacity:0;transition:opacity .2s;pointer-events:none;
+  background:linear-gradient(120deg,transparent 30%,color-mix(in srgb,var(--brand) 12%,transparent) 50%,transparent 70%);
+  background-size:220% 100%;
+}
+.dropzone:hover{border-color:var(--brand)}
+.dropzone.dragover{border-color:var(--brand-2);transform:scale(1.012);background:color-mix(in srgb,var(--brand-2) 8%,var(--surface))}
+.dropzone.dragover::after{opacity:1;animation:sweep 1.1s linear infinite}
+@keyframes sweep{from{background-position:120% 0}to{background-position:-120% 0}}
+.dz-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;box-shadow:0 8px 20px rgba(79,70,229,.3)}
+.dz-title{font-family:var(--font-display);font-weight:700;font-size:1.06rem}
+.dz-hint{font-size:.86rem;color:var(--muted)}
+.dz-formats{font-size:.76rem;color:var(--muted);letter-spacing:.02em}
+.privacy-note{
+  display:flex;gap:9px;align-items:flex-start;margin-top:14px;padding:11px 13px;
+  background:color-mix(in srgb,var(--success) 9%,transparent);
+  border:1px solid color-mix(in srgb,var(--success) 32%,transparent);border-radius:var(--r-md);
+  font-size:.85rem;line-height:1.5;color:var(--text);
+}
+.privacy-note svg{color:var(--success);flex:none;margin-top:2px}
+
+/* File row */
+.file-row{display:flex;gap:14px;align-items:center}
+.file-thumb{
+  width:74px;height:74px;border-radius:var(--r-sm);object-fit:cover;flex:none;
+  border:1px solid var(--border);background:
+    repeating-conic-gradient(color-mix(in srgb,var(--text) 8%,transparent) 0% 25%,transparent 0% 50%) 0 0/16px 16px;
+}
+.file-meta{min-width:0;flex:1}
+.file-meta .fname{font-weight:600;font-size:.95rem;margin:2px 0 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file-meta .dims{font-size:.83rem;color:var(--muted);margin:0}
+
+/* Controls */
+.controls{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
+@media(min-width:600px){.controls{grid-template-columns:1fr 1fr}}
+.ctl{display:flex;flex-direction:column;gap:8px;min-width:0}
+.ctl-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.ctl-val{font-size:.8rem;font-weight:600;color:var(--brand);font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:4px;background:color-mix(in srgb,var(--text) 5%,transparent);padding:4px;border-radius:var(--r-md);border:1px solid var(--border)}
+.seg button{
+  flex:1;min-width:0;border:0;background:transparent;color:var(--muted);
+  font-family:inherit;font-size:.85rem;font-weight:600;padding:.55em .4em;border-radius:var(--r-sm);
+  cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;white-space:nowrap;
+}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]{
+  background:var(--surface);color:var(--brand);box-shadow:var(--shadow-1);
+  box-shadow:0 1px 2px rgba(15,23,42,.10),inset 0 0 0 1px color-mix(in srgb,var(--brand) 35%,transparent);
+}
+input[type="range"]{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;
+  background:linear-gradient(90deg,var(--brand) var(--fill,50%),color-mix(in srgb,var(--text) 12%,transparent) var(--fill,50%));
+  cursor:pointer;outline-offset:4px;
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--surface);
+  border:2px solid var(--brand);box-shadow:0 2px 6px rgba(15,23,42,.25);cursor:grab;
+}
+input[type="range"]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--surface);border:2px solid var(--brand);cursor:grab}
+input[type="range"]:disabled{opacity:.5;cursor:not-allowed}
+.out-strip{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:18px;padding:12px 14px;border-radius:var(--r-md);
+  background:color-mix(in srgb,var(--brand) 6%,var(--surface));
+  border:1px solid color-mix(in srgb,var(--brand) 22%,var(--border));
+}
+.out-strip .out-size{font-family:var(--font-display);font-weight:700;font-size:1.02rem;font-variant-numeric:tabular-nums}
+#upscale-btn{margin-top:16px}
+.limit-msg{
+  margin-top:14px;padding:12px 14px;border-radius:var(--r-md);font-size:.87rem;line-height:1.5;
+  background:color-mix(in srgb,var(--warning) 12%,transparent);
+  border:1px solid color-mix(in srgb,var(--warning) 45%,transparent);display:flex;flex-direction:column;gap:10px;
+}
+.limit-msg .btn{align-self:flex-start}
+
+/* Progress */
+.progress-panel{padding:26px 4px 8px;text-align:center}
+.progress-panel h3{margin-bottom:6px}
+.step-text{font-size:.87rem;color:var(--muted);min-height:1.4em;margin:0 0 16px;font-variant-numeric:tabular-nums}
+.bar{
+  height:12px;border-radius:999px;overflow:hidden;position:relative;
+  background:color-mix(in srgb,var(--text) 9%,transparent);border:1px solid var(--border);
+}
+.bar-fill{
+  height:100%;width:0%;border-radius:999px;
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  transition:width .25s ease;position:relative;overflow:hidden;
+}
+.bar-fill::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+  background-size:40% 100%;background-repeat:no-repeat;animation:sheen 1.4s linear infinite;
+}
+@keyframes sheen{from{background-position:-40% 0}to{background-position:140% 0}}
+.pct{font-family:var(--font-display);font-weight:800;font-size:1.9rem;font-variant-numeric:tabular-nums;margin:14px 0 4px}
+.progress-actions{margin-top:18px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+/* Result */
+.result-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.zoom-seg{display:flex;gap:4px;border:1px solid var(--border);border-radius:var(--r-sm);padding:3px;background:color-mix(in srgb,var(--text) 4%,transparent)}
+.zoom-seg button{
+  border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:.78rem;font-weight:600;
+  padding:.4em .8em;border-radius:6px;cursor:pointer;font-variant-numeric:tabular-nums;
+}
+.zoom-seg button[aria-pressed="true"]{background:var(--surface);color:var(--brand);box-shadow:var(--shadow-1)}
+.cmp{border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;background:var(--surface)}
+.cmp-stage{
+  position:relative;height:clamp(240px,42vh,430px);overflow:hidden;
+  touch-action:none;user-select:none;-webkit-user-select:none;
+  background:color-mix(in srgb,var(--text) 4%,var(--surface));
+}
+.cmp.zoom .cmp-stage{height:auto;max-height:560px;overflow:auto;touch-action:none;cursor:grab}
+.cmp.zoom .cmp-stage:active{cursor:grabbing}
+.cmp-canvas{position:relative;width:100%;height:100%}
+.cmp.zoom .cmp-canvas{width:var(--nat-w,100%);height:var(--nat-h,100%)}
+.cmp-layer{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:auto}
+.cmp-after-wrap{position:absolute;inset:0;clip-path:inset(0 0 0 var(--pos,50%))}
+.cmp-line{
+  position:absolute;top:0;bottom:0;left:var(--pos,50%);width:2px;
+  background:linear-gradient(180deg,var(--brand-2),var(--brand));transform:translateX(-1px);
+  box-shadow:0 0 0 1px rgba(255,255,255,.35);
+}
+.cmp-handle{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:44px;height:44px;border-radius:50%;border:2px solid #fff;cursor:ew-resize;
+  background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;
+  display:grid;place-items:center;box-shadow:0 4px 14px rgba(15,23,42,.35);padding:0;
+}
+.cmp-handle:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cmp-tag{
+  position:absolute;top:10px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:4px 9px;border-radius:999px;background:rgba(15,23,42,.72);color:#fff;backdrop-filter:blur(4px);
+}
+.cmp-tag-l{left:10px}
+.cmp-tag-r{right:10px;background:linear-gradient(120deg,var(--brand),var(--brand-2))}
+.cmp-scale{
+  position:absolute;bottom:10px;right:10px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;
+  background:rgba(15,23,42,.7);color:#fff;padding:3px 8px;border-radius:999px;font-variant-numeric:tabular-nums;
+}
+.stats{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin-top:16px;
+  background:var(--border);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;
+}
+@media(min-width:700px){.stats{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.stat{background:var(--surface);padding:12px 14px}
+.stat .k{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stat .v{font-family:var(--font-display);font-weight:700;font-size:.95rem;margin-top:4px;font-variant-numeric:tabular-nums;word-break:break-word}
+.result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.result-actions .btn-primary{flex:1 1 220px}
+.ios-hint{font-size:.8rem;color:var(--muted);margin-top:10px}
+
+/* Batch queue */
+.queue{margin-top:20px;border-top:1px dashed var(--border);padding-top:16px}
+.queue[hidden]{display:none}
+.queue-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.queue-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.q-item{
+  display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;
+  padding:10px;border:1px solid var(--border);border-radius:var(--r-md);background:color-mix(in srgb,var(--text) 3%,var(--surface));
+}
+.q-item img{width:44px;height:44px;object-fit:cover;border-radius:6px}
+.q-name{font-size:.86rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q-sub{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.q-bar{height:5px;border-radius:999px;background:color-mix(in srgb,var(--text) 10%,transparent);margin-top:6px;overflow:hidden}
+.q-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--brand-2));transition:width .25s}
+.q-status{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.q-status[data-s="done"]{color:var(--success)}
+.q-status[data-s="error"]{color:var(--danger)}
+.q-actions{display:flex;gap:6px;align-items:center}
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+section{scroll-margin-top:88px}
+.sec{padding:56px 0}
+@media(min-width:768px){.sec{padding:72px 0}}
+.sec-head{max-width:64ch;margin-bottom:32px}
+.sec-head .micro{display:block;margin-bottom:10px;color:var(--brand)}
+.sec-head p{color:var(--muted);font-size:1.03rem;margin:0}
+
+/* How it works */
+.steps{display:grid;gap:20px;grid-template-columns:1fr}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr);gap:26px}}
+.step{position:relative;padding-top:26px;border-top:2px solid var(--border)}
+.step::before{
+  content:attr(data-n);position:absolute;top:-14px;left:0;width:28px;height:28px;border-radius:8px;
+  background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;
+  font-family:var(--font-display);font-weight:800;font-size:.85rem;display:grid;place-items:center;
+  box-shadow:0 6px 14px rgba(79,70,229,.3);
+}
+.step-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--brand) 10%,transparent);color:var(--brand);margin-bottom:12px}
+.step h3{margin-bottom:.4em}
+.step p{color:var(--muted);font-size:.93rem;margin:0}
+
+/* Features: hairline-ruled cells, not emoji tiles */
+.features{
+  display:grid;grid-template-columns:1fr;gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;
+}
+@media(min-width:640px){.features{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.features{grid-template-columns:repeat(3,1fr)}}
+.feat{background:var(--surface);padding:24px 22px;transition:background .2s}
+.feat:hover{background:color-mix(in srgb,var(--brand) 4%,var(--surface))}
+.feat-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--brand);border:1px solid color-mix(in srgb,var(--brand) 30%,transparent);margin-bottom:14px}
+.feat h3{font-size:1.02rem;margin-bottom:.45em}
+.feat p{font-size:.9rem;color:var(--muted);margin:0}
+
+/* Use cases */
+.usecases{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:700px){.usecases{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.usecases{grid-template-columns:repeat(3,1fr)}}
+.uc{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:20px;box-shadow:var(--shadow-1);position:relative;overflow:hidden;
+}
+.uc::after{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:linear-gradient(180deg,var(--brand),var(--brand-2));opacity:.85;
+}
+.uc h3{font-size:1rem;margin-bottom:.4em}
+.uc p{font-size:.9rem;color:var(--muted);margin:0}
+
+/* Article */
+.article{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
+  padding:26px 22px;box-shadow:var(--shadow-1);
+}
+@media(min-width:768px){.article{padding:44px 52px}}
+.article h2{margin-bottom:.5em}
+.article h3{margin:1.7em 0 .5em;font-size:1.15rem}
+.article h3::before{
+  content:"";display:block;width:34px;height:3px;border-radius:2px;margin-bottom:12px;
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+}
+.article p{color:color-mix(in srgb,var(--text) 88%,var(--muted));font-size:1rem}
+.article ul{color:color-mix(in srgb,var(--text) 88%,var(--muted));padding-left:1.15em;margin:0 0 1.1em}
+.article li{margin-bottom:.5em}
+.article strong{color:var(--text);font-weight:600}
+
+/* FAQ */
+.faq-list{display:flex;flex-direction:column;gap:10px}
+.faq-item{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow-1)}
+.faq-q{
+  width:100%;display:flex;gap:14px;align-items:center;justify-content:space-between;
+  padding:16px 18px;background:transparent;border:0;color:var(--text);cursor:pointer;
+  font-family:var(--font-display);font-weight:700;font-size:1rem;text-align:left;line-height:1.4;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q .chev{flex:none;transition:transform .25s;color:var(--muted)}
+.faq-q[aria-expanded="true"] .chev{transform:rotate(180deg);color:var(--brand)}
+.faq-a{padding:0 18px;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease}
+.faq-a p{font-size:.94rem;color:var(--muted);margin:0}
+.faq-item.open .faq-a{padding:0 18px 18px}
+
+/* CTA band */
+.cta-band{
+  position:relative;overflow:hidden;border-radius:var(--r-lg);padding:44px 26px;text-align:center;
+  background:linear-gradient(120deg,var(--brand),var(--brand-2));color:#fff;
+  box-shadow:0 18px 44px rgba(79,70,229,.3);
+}
+.cta-band::after{
+  content:"";position:absolute;inset:0;opacity:.16;
+  background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+.cta-band > *{position:relative;z-index:1}
+.cta-band h2{color:#fff;margin-bottom:.35em}
+.cta-band p{color:rgba(255,255,255,.9);margin-bottom:22px}
+.cta-band .btn{background:#fff;color:var(--brand);box-shadow:0 10px 26px rgba(0,0,0,.2)}
+.cta-band .btn:hover{transform:translateY(-2px)}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--border);background:var(--surface);margin-top:56px;padding:44px 0 28px}
+.foot-grid{display:grid;gap:32px;grid-template-columns:1fr}
+@media(min-width:760px){.foot-grid{grid-template-columns:1.6fr 1fr 1fr 1.2fr}}
+.foot-grid h4{font-family:var(--font-display);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;font-weight:700}
+.foot-grid ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.foot-grid a,.foot-link{
+  color:var(--muted);text-decoration:none;font-size:.9rem;background:none;border:0;padding:0;
+  font-family:inherit;cursor:pointer;text-align:left;transition:color .15s;
+}
+.foot-grid a:hover,.foot-link:hover{color:var(--brand)}
+.foot-about p{font-size:.9rem;color:var(--muted);max-width:34ch;margin-top:12px}
+.foot-note{font-size:.85rem;color:var(--muted)}
+.foot-bottom{
+  margin-top:34px;padding-top:18px;border-top:1px solid var(--border);
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;
+  font-size:.82rem;color:var(--muted);
+}
+.sponsored-link{font-size:.82rem;color:var(--muted)}
+
+/* Dialogs */
+dialog{
+  border:1px solid var(--border);border-radius:var(--r-lg);padding:0;max-width:min(720px,92vw);
+  width:100%;max-height:86vh;background:var(--surface);color:var(--text);
+  box-shadow:0 30px 80px rgba(15,23,42,.35);
+}
+dialog::backdrop{background:rgba(15,23,42,.55);backdrop-filter:blur(3px)}
+.dlg-head{
+  position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--border);
+  padding:18px 22px;display:flex;gap:14px;align-items:center;justify-content:space-between;z-index:2;
+}
+.dlg-head h2{font-size:1.15rem;margin:0}
+.dlg-body{padding:20px 22px 28px;overflow:auto;max-height:calc(86vh - 66px)}
+.dlg-body h3{font-size:1rem;margin:1.4em 0 .4em}
+.dlg-body h3:first-child{margin-top:0}
+.dlg-body p,.dlg-body li{font-size:.92rem;color:color-mix(in srgb,var(--text) 88%,var(--muted))}
+.dlg-body ul{padding-left:1.1em}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,140%);
+  background:var(--text);color:var(--bg);padding:12px 18px;border-radius:999px;
+  font-size:.88rem;font-weight:500;z-index:150;box-shadow:0 14px 34px rgba(15,23,42,.35);
+  max-width:min(92vw,560px);text-align:center;transition:transform .32s cubic-bezier(.2,.9,.3,1.2);
+}
+.toast.show{transform:translate(-50%,0)}
+.toast[data-kind="error"]{background:var(--danger);color:#fff}
+.toast[data-kind="ok"]{background:var(--success);color:#fff}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#upscaler">Skip to the upscaler</a>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="PixelBoost home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="url(#lg)"/>
+        <path d="M8 21h5v4H8zM13.5 15.5h5V25h-5zM19 10h5v15h-5z" fill="#fff"/>
+        <path d="M19 10h5v3h-5z" fill="#06B6D4"/>
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#4F46E5"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+      </svg>
+      <span>Pixel<b>Boost</b></span>
+    </a>
+
+    <nav class="nav" id="nav-menu" aria-label="Main">
+      <a href="#upscaler">Upscaler</a>
+      <a href="#how">How it works</a>
+      <a href="#features">Features</a>
+      <a href="#faq">FAQ</a>
+      <button class="btn btn-primary btn-sm" data-scroll="#upscaler" type="button">Upscale Free</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+        </svg>
+      </button>
+      <button class="btn btn-primary btn-sm header-cta" data-scroll="#upscaler" type="button">Upscale Free</button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Open menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== AD SLOT A — LEADERBOARD =====
+     Create in the Adsterra dashboard: Banner, 728x90 (desktop/tablet) and 300x50-style 320x50 (mobile).
+     Paste your Adsterra code here if you prefer raw placement, otherwise fill ADS.leaderboard728 / ADS.mobile320
+     in the config at the top of the main <script> and this slot renders itself. -->
+<div class="ad-slot ad-a" id="ad-a" data-ad="leaderboard" aria-label="Advertisement">
+  <span class="ad-label">Advertisement</span>
+  <div class="ad-frame"></div>
+</div>
+
+<main id="top">
+
+<!-- ===== HERO + TOOL ===== -->
+<section class="hero" id="upscaler" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="micro" style="color:var(--brand)">ESRGAN neural upscaling · runs in your browser</p>
+      <h1 id="hero-title">Free <span class="grad">AI Image Upscaler</span></h1>
+      <p class="hero-sub">Enlarge photos 2x or 4x and restore sharp detail in seconds. No sign-up, no watermark, 100% private.</p>
+      <ul class="trust">
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No watermark</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>No sign-up</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Works offline after first load</li>
+        <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Unlimited and free</li>
+      </ul>
+    </div>
+
+    <div class="workbench">
+      <!-- ---------- TOOL CARD ---------- -->
+      <div class="tool-card" id="tool-card">
+        <div class="ruler" aria-hidden="true"></div>
+        <div class="tool-body">
+
+          <!-- STATE 1: drop zone -->
+          <div id="state-drop">
+            <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Upload an image: drop a file, paste, or press Enter to browse">
+              <span class="dz-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+              </span>
+              <span class="dz-title">Drop image here, paste, or click to browse</span>
+              <span class="dz-hint">JPG · PNG · WebP · BMP · GIF — up to 10 MB</span>
+              <span class="dz-formats">Ctrl/Cmd + V works anywhere on this page</span>
+            </div>
+            <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp,image/bmp,image/gif,.jpg,.jpeg,.png,.webp,.bmp,.gif" multiple hidden>
+            <p class="privacy-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <span><strong>100% private: your images never leave your device.</strong> Every pixel is processed locally in this tab — nothing is uploaded, stored or sent anywhere.</span>
+            </p>
+          </div>
+
+          <!-- STATE 2: settings -->
+          <div id="state-work" hidden>
+            <div class="file-row">
+              <img class="file-thumb" id="preview-thumb" alt="Thumbnail preview of your uploaded image">
+              <div class="file-meta">
+                <span class="micro">Input image</span>
+                <p class="fname" id="file-name">—</p>
+                <p class="dims num" id="file-dims">—</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="replace-btn" type="button">Replace</button>
+            </div>
+
+            <div class="controls">
+              <div class="ctl">
+                <div class="ctl-head"><span class="micro">Scale</span></div>
+                <div class="seg" role="group" aria-label="Upscale factor">
+                  <button type="button" data-scale="2" aria-pressed="true">2x</button>
+                  <button type="button" data-scale="4" aria-pressed="false">4x</button>
+                </div>
+              </div>
+
+              <div class="ctl">
+                <div class="ctl-head"><span class="micro">Engine</span></div>
+                <div class="seg" role="group" aria-label="Upscaling engine">
+                  <button type="button" data-mode="fast" aria-pressed="true">Fast AI</button>
+                  <button type="button" data-mode="best" aria-pressed="false">Best AI</button>
+                  <button type="button" data-mode="classic" aria-pressed="false">Classic</button>
+                </div>
+              </div>
+
+              <div class="ctl">
+                <div class="ctl-head">
+                  <label class="micro" for="sharpen">Sharpen (classic / post-pass)</label>
+                  <span class="ctl-val num" id="sharpen-val">40</span>
+                </div>
+                <input type="range" id="sharpen" min="0" max="100" step="1" value="40" aria-describedby="sharpen-note">
+                <span class="dz-formats" id="sharpen-note">Applied to Classic automatically. Switch on “AI sharpen” to also post-process AI output.</span>
+                <label style="display:flex;gap:8px;align-items:center;font-size:.83rem;color:var(--muted)">
+                  <input type="checkbox" id="ai-sharpen" style="accent-color:var(--brand);width:16px;height:16px"> Apply sharpening pass after AI
+                </label>
+              </div>
+
+              <div class="ctl">
+                <div class="ctl-head"><span class="micro">Output format</span></div>
+                <div class="seg" role="group" aria-label="Output format">
+                  <button type="button" data-fmt="png" aria-pressed="true">PNG</button>
+                  <button type="button" data-fmt="jpg" aria-pressed="false">JPG</button>
+                  <button type="button" data-fmt="webp" aria-pressed="false">WebP</button>
+                </div>
+                <div class="ctl-head" style="margin-top:6px">
+                  <label class="micro" for="quality">Quality <span id="quality-note">(JPG/WebP)</span></label>
+                  <span class="ctl-val num" id="quality-val">92</span>
+                </div>
+                <input type="range" id="quality" min="60" max="100" step="1" value="92">
+              </div>
+            </div>
+
+            <div class="out-strip">
+              <span class="micro">Estimated output</span>
+              <span class="out-size num" id="out-size">—</span>
+            </div>
+
+            <div id="limit-slot"></div>
+
+            <button class="btn btn-primary btn-lg" id="upscale-btn" type="button">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h6l-1 8 9-12h-6l1-8z"/></svg>
+              Upscale Image
+            </button>
+
+            <p class="privacy-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+              <span><strong>100% private: your images never leave your device.</strong> AI runs on your own graphics card — no upload, no server, no queue.</span>
+            </p>
+
+            <!-- batch queue -->
+            <div class="queue" id="queue" hidden>
+              <div class="queue-head">
+                <span class="micro">Batch queue · <span id="queue-count">0</span>/5 images</span>
+                <span style="display:flex;gap:8px">
+                  <button class="btn btn-ghost btn-sm" id="queue-run" type="button">Process queue</button>
+                  <button class="btn btn-ghost btn-sm" id="queue-all" type="button" disabled>Download all</button>
+                </span>
+              </div>
+              <ul class="queue-list" id="queue-list"></ul>
+            </div>
+          </div>
+
+          <!-- STATE 3: progress -->
+          <div id="state-progress" class="progress-panel" hidden>
+            <span class="micro" id="engine-label">Engine</span>
+            <h3 id="progress-title">Upscaling your image</h3>
+            <p class="step-text" id="step-text">Preparing…</p>
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Upscaling progress" id="progress-bar">
+              <div class="bar-fill" id="bar-fill"></div>
+            </div>
+            <p class="pct num" id="progress-pct">0%</p>
+            <div class="progress-actions">
+              <button class="btn btn-ghost" id="cancel-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+                Cancel
+              </button>
+            </div>
+          </div>
+
+          <!-- STATE 4: result -->
+          <div id="state-result" hidden>
+            <div class="result-head">
+              <div>
+                <span class="micro">Compare</span>
+                <p class="fname" id="result-name" style="margin:3px 0 0;font-weight:600">—</p>
+              </div>
+              <div class="zoom-seg" role="group" aria-label="Zoom level">
+                <button type="button" id="zoom-fit" aria-pressed="true">Fit</button>
+                <button type="button" id="zoom-100" aria-pressed="false">100%</button>
+              </div>
+            </div>
+
+            <div class="cmp" id="cmp">
+              <div class="cmp-stage" id="cmp-stage">
+                <div class="cmp-canvas" id="cmp-canvas">
+                  <img class="cmp-layer" id="cmp-before" alt="Original image before upscaling">
+                  <div class="cmp-after-wrap" id="cmp-after-wrap">
+                    <img class="cmp-layer" id="cmp-after" alt="Image after AI upscaling, showing restored detail">
+                  </div>
+                  <div class="cmp-line" id="cmp-line">
+                    <button class="cmp-handle" id="cmp-handle" type="button" role="slider"
+                            aria-label="Before and after comparison position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% after" tabindex="0">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6 4 12l5 6M15 6l5 6-5 6"/></svg>
+                    </button>
+                  </div>
+                  <span class="cmp-tag cmp-tag-l">Before</span>
+                  <span class="cmp-tag cmp-tag-r">After</span>
+                  <span class="cmp-scale num" id="cmp-scale">100%</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="stats">
+              <div class="stat"><div class="k">Original</div><div class="v num" id="st-orig">—</div></div>
+              <div class="stat"><div class="k">New</div><div class="v num" id="st-new">—</div></div>
+              <div class="stat"><div class="k">File size</div><div class="v num" id="st-size">—</div></div>
+              <div class="stat"><div class="k">Time</div><div class="v num" id="st-time">—</div></div>
+              <div class="stat"><div class="k">Engine</div><div class="v" id="st-engine">—</div></div>
+            </div>
+
+            <div class="result-actions">
+              <button class="btn btn-primary" id="download-btn" type="button">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                Download image
+              </button>
+              <button class="btn btn-ghost" id="again-btn" type="button">Upscale another image</button>
+            </div>
+            <p class="ios-hint" id="ios-hint" hidden>On iPhone: the image opens in a new tab — press and hold it, then choose “Save to Photos”.</p>
+          </div>
+
+          <!-- live region for status -->
+          <p class="sr-only" id="live-status" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- ---------- RIGHT COLUMN: AD B + quick facts ---------- -->
+      <aside class="side-col" aria-label="Sidebar">
+        <!-- ===== AD SLOT B — 300x250 MEDIUM RECTANGLE (best-performing slot) =====
+             Create in the Adsterra dashboard: Banner, 300x250. Paste raw code here if you prefer,
+             or set ADS.rect300 in the config. Sits beside the tool on desktop, below it on mobile,
+             always well clear of the upload / upscale / download controls. -->
+        <div class="ad-slot ad-b" id="ad-b" data-ad="rect" aria-label="Advertisement">
+          <span class="ad-label">Advertisement</span>
+          <div class="ad-frame"></div>
+        </div>
+
+        <div class="tool-card" style="padding:18px 20px;box-shadow:var(--shadow-1)">
+          <span class="micro">Under the hood</span>
+          <ul style="list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:.88rem;color:var(--muted)">
+            <li style="display:flex;gap:10px"><strong style="color:var(--text);min-width:74px">Model</strong> ESRGAN neural network (Slim / Medium)</li>
+            <li style="display:flex;gap:10px"><strong style="color:var(--text);min-width:74px">Tiling</strong> 64 px patches with 4 px overlap — no overheating</li>
+            <li style="display:flex;gap:10px"><strong style="color:var(--text);min-width:74px">Transfer</strong> Zero bytes uploaded, ever</li>
+            <li style="display:flex;gap:10px"><strong style="color:var(--text);min-width:74px">Fallback</strong> Classic resampler if WebGL is unavailable</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section class="sec" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="micro">Three steps</span>
+      <h2 id="how-title">How it works</h2>
+      <p>No account, no queue, no watermark — the whole workflow happens in a single browser tab.</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-n="1">
+        <div class="step-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></div>
+        <h3>Upload your image</h3>
+        <p>Drag a file onto the drop zone, click to browse, or paste from the clipboard. JPG, PNG, WebP, BMP and GIF are all accepted, up to 10 MB.</p>
+      </div>
+      <div class="step" data-n="2">
+        <div class="step-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><rect x="9" y="9" width="6" height="6" rx="1"/></svg></div>
+        <h3>Choose 2x or 4x and a mode</h3>
+        <p>Pick your enlargement factor and engine: Fast AI for speed, Best AI for maximum texture, or Classic when you need an instant result offline.</p>
+      </div>
+      <div class="step" data-n="3">
+        <div class="step-icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11m0 0 4-4m-4 4-4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></div>
+        <h3>Download your sharp result</h3>
+        <p>Drag the divider to inspect the detail, then export as PNG, JPG or WebP at full resolution — clean, uncropped and completely free.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AD SLOT C — NATIVE BANNER =====
+     Create in the Adsterra dashboard: Native Banner. Paste the script src Adsterra gives you into
+     ADS.nativeBanner.scriptSrc and the container id into ADS.nativeBanner.containerId. -->
+<div class="wrap">
+  <div class="ad-slot ad-c" id="ad-c" data-ad="native" aria-label="Advertisement">
+    <div class="native-card">
+      <div class="native-head">
+        <span class="micro">Recommended</span>
+        <span class="tag-sponsored">Sponsored</span>
+      </div>
+      <div class="ad-frame" id="native-slot"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FEATURES ===== -->
+<section class="sec" id="features" aria-labelledby="features-title" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="micro">What you get</span>
+      <h2 id="features-title">A free photo enhancer that behaves like a desktop tool</h2>
+      <p>Everything below runs on your own hardware — no upload, no queue, no limits on how many images you process.</p>
+    </div>
+    <div class="features">
+      <article class="feat">
+        <div class="feat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></div>
+        <h3>AI-powered detail restoration</h3>
+        <p>An ESRGAN neural network rebuilds texture, edges and micro-contrast instead of simply stretching pixels. Faces, foliage and fabric come back crisp rather than smeared.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/><path d="M13 7h4a4 4 0 0 1 4 4M11 17H7a4 4 0 0 1-4-4"/></svg></div>
+        <h3>2x and 4x enlargement</h3>
+        <p>Double a photo for print or quadruple it for a poster-size print run. Each factor uses its own trained weights, so 4x is a single pass rather than a blurry chain of resizes.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>100% private, in-browser processing</h3>
+        <p>Your file never touches a server — decoding, inference and export all happen inside this tab. Nothing is logged, stored or retained after you close the page.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h2M15 14h2"/></svg></div>
+        <h3>Before/after comparison</h3>
+        <p>A draggable divider plus a true 100% zoom mode lets you judge the gain at pixel level. Keyboard arrows move the split in 2% steps for precise inspection.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h7l2 2h7v12H4z"/><path d="M8 12h8M8 15h5"/></svg></div>
+        <h3>PNG, JPG and WebP export with transparency</h3>
+        <p>Choose the format and quality that fits your destination. Transparent PNG and WebP inputs keep their alpha channel through the whole pipeline.</p>
+      </article>
+      <article class="feat">
+        <div class="feat-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 4.4 3.4 7.4 8 8 4.6-.6 8-3.6 8-8V7z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>Free forever, no watermark, no account</h3>
+        <p>There is nothing to sign up for and nothing to unlock. Use it for one photo or ten thousand — the export is always clean and always full resolution.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== USE CASES ===== -->
+<section class="sec" id="use-cases" aria-labelledby="uc-title" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="micro">Who uses it</span>
+      <h2 id="uc-title">What people enlarge with PixelBoost</h2>
+      <p>Six jobs where a higher pixel count is not optional.</p>
+    </div>
+    <div class="usecases">
+      <article class="uc"><h3>Print photos at a larger size</h3><p>A 4-inch snapshot at 300 dpi is only 1200 px wide. Enlarge image files to 2400 or 4800 px before sending them to the lab so the print stays sharp instead of turning to mush.</p></article>
+      <article class="uc"><h3>Old and low-resolution family photos</h3><p>Scanned prints, early phone cameras and 640×480 digicam shots rarely survive modern screens. A free photo enhancer recovers edge definition without the plastic over-smoothed look.</p></article>
+      <article class="uc"><h3>Product photos for e-commerce</h3><p>Shopify, Etsy and Amazon all expect large, crisp catalogue images. Upload the shot you already have, upscale image to a bigger canvas, and keep the listing looking consistent.</p></article>
+      <article class="uc"><h3>Social media and YouTube thumbnails</h3><p>Thumbnails get cropped, compressed and displayed on high-density phone screens. Start from a bigger master so the text and subject stay clean after the platform re-encodes them.</p></article>
+      <article class="uc"><h3>AI-generated art at print resolution</h3><p>Midjourney and Stable Diffusion output is often only 1024 px square. An AI image enlarger pushes it to poster dimensions while inventing plausible texture instead of visible blur.</p></article>
+      <article class="uc"><h3>Anime, illustrations and line art</h3><p>Flat colour and hard edges are where naive bilinear scaling fails hardest. The neural model redraws clean lines, so screenshots and fan art hold up when enlarged.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== AD SLOT D — INSIDE / AFTER USE CASES (300x250 on desktop, 300x250 on mobile) =====
+     Create in the Adsterra dashboard: Banner, 300x250 (or 468x60 if you prefer — set ADS.banner468
+     and change the size in ADS config). Paste raw Adsterra code here if you want it hardcoded. -->
+<div class="wrap">
+  <div class="ad-slot ad-d" id="ad-d" data-ad="banner" aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-frame"></div>
+  </div>
+</div>
+
+<!-- ===== LONG-FORM ARTICLE ===== -->
+<section class="sec" id="guide" aria-labelledby="guide-title" style="padding-top:24px">
+  <div class="wrap">
+    <article class="article">
+      <h2 id="guide-title">How to Upscale an Image Without Losing Quality</h2>
+      <p>Increasing the pixel count of a photo is easy; increasing it <em>usefully</em> is the hard part. This guide explains what actually happens when you <strong>upscale an image</strong>, why a neural enlarger behaves differently from the resize box in your editor, and how to get the cleanest result from a tool like PixelBoost — a <strong>free AI image upscaler</strong> that runs entirely in your browser.</p>
+
+      <h3>What is image upscaling?</h3>
+      <p>Image upscaling means creating a larger bitmap from a smaller source: a 1200×800 photo becomes 2400×1600 at 2x, or 4800×3200 at 4x. Every new pixel has to be estimated, because the sensor never recorded it. A simple enlargement interpolates between neighbouring values, which preserves the overall colour but rounds off edges and flattens texture — the result looks soft, and the more you magnify, the softer it gets.</p>
+      <p>When people say they want to <strong>increase image resolution</strong>, what they really want is more <em>usable</em> pixels: detail that survives cropping, printing and high-density displays. That distinction is why the method matters far more than the multiplier.</p>
+
+      <h3>AI upscaling vs traditional resizing (bicubic, Lanczos)</h3>
+      <p>Traditional resamplers — bilinear, bicubic, Lanczos — are deterministic filters. They look at a small neighbourhood of pixels and solve for a smooth mathematical fit. Bicubic is fast and safe; Lanczos adds ringing control and is the better of the two for photographic detail. Both are excellent at shrinking an image and merely adequate at enlarging one, because they can only recombine information that is already there.</p>
+      <p>An <strong>AI image enlarger</strong> takes a different route. A network such as ESRGAN has been trained on hundreds of thousands of low-resolution/high-resolution image pairs, so it has learned what real texture tends to look like: how hair strands separate, how brick mortar lines run, how fabric folds break. Given a patch of a face, it predicts a plausible high-resolution version rather than an averaged one. That is why an <strong>AI upscaler</strong> can <strong>enhance photo quality</strong> instead of merely enlarging it, and why it can also <strong>unblur image</strong> edges that a bicubic pass would leave smeared.</p>
+      <p>The trade-off is cost. Neural inference is thousands of times heavier than a filter, which is why PixelBoost processes images in 64-pixel tiles with a small overlap: your graphics card stays responsive, memory stays bounded, and you get a real progress bar instead of a frozen tab.</p>
+
+      <h3>When to use 2x vs 4x</h3>
+      <p>Use <strong>2x</strong> as your default. Doubling is where the model is most reliable and where artifacts are least visible; it is also the quickest mode, especially on a phone or an older laptop. A 2x pass is the right answer for web use, thumbnails, marketplace listings and social posts.</p>
+      <p>Use <strong>upscale image 4x</strong> when the source is genuinely small and the destination is genuinely large — a 600 px screenshot going to an A3 poster, a 512 px generative-art tile going to a canvas print. If a single 4x pass starts to look waxy or over-sharpened, upscale 2x twice instead, or enlarge the original a little before the final 4x. Two careful steps usually beat one aggressive one.</p>
+
+      <h3>Tips for best results</h3>
+      <ul>
+        <li><strong>Start with the largest original you have.</strong> Never upscale an image that has already been upscaled or heavily downscaled by a messaging app.</li>
+        <li><strong>Avoid heavy JPEG compression.</strong> Compression blocks destroy exactly the fine texture the model needs. Re-export from the original at quality 90 or better before enlarging.</li>
+        <li><strong>Use PNG for graphics.</strong> Logos, screenshots, UI captures and line art keep hard edges and transparency; save JPG only for photographs, and pick WebP when file size matters more than universal compatibility.</li>
+        <li><strong>Crop before you enlarge.</strong> Removing dead space first means every generated pixel lands somewhere useful.</li>
+        <li><strong>Check the result at 100%.</strong> Fit view hides both flaws and gains — drag the comparison divider and zoom to actual size before you commit.</li>
+      </ul>
+
+      <h3>Limits of upscaling</h3>
+      <p>It is worth being honest about the ceiling: <strong>an upscaler cannot invent detail that never existed.</strong> If a face was captured out of focus, or motion blur smeared a licence plate, the network can only produce a <em>plausible</em> guess at what might have been there. Sometimes that guess is convincing; sometimes it invents a texture that was not in the scene. For archival work, the correct answer is always to rescan or reshoot at a higher resolution.</p>
+      <p>Used within those limits, though, enlargement is genuinely useful. Treat a <strong>free photo enhancer</strong> like PixelBoost as the last mile between a good-enough source and a demanding destination: modest enlargement, clean input and a sensible format will get you a sharper image than any amount of post-hoc sharpening ever will.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" id="faq" aria-labelledby="faq-title" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="micro">Answers</span>
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <p>Everything people ask before their first upscale.</p>
+    </div>
+    <div class="faq-list" id="faq-list">
+      <div class="faq-item">
+        <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa1" id="fq1">Is this image upscaler free?
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div class="faq-a" id="fa1" role="region" aria-labelledby="fq1"><p>Yes. PixelBoost is a free photo enhancer with no sign-up, no watermark and no daily limits. Every feature on this page — 2x and 4x upscaling, all three engines and every export format — is free to use for as long as you like.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa2" id="fq2">Are my images uploaded to a server?
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div class="faq-a" id="fa2" role="region" aria-labelledby="fq2"><p>No. Your image is decoded and processed entirely inside your browser. Nothing is ever uploaded to a server, and no copy of your photo is stored or seen by us.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa3" id="fq3">What is the maximum image size?
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div class="faq-a" id="fa3" role="region" aria-labelledby="fq3"><p>Files up to 10 MB are accepted. For safety, AI 2x mode accepts inputs up to 2000 x 2000 px and AI 4x mode up to 1000 x 1000 px. Classic mode allows outputs up to 8000 x 8000 px, and you can auto-resize any oversized image with one click.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa4" id="fq4">What's the difference between Fast AI, Best AI and Classic?
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div class="faq-a" id="fa4" role="region" aria-labelledby="fq4"><p>Fast AI uses the lightweight ESRGAN Slim neural network and is the quickest option. Best AI uses the heavier ESRGAN Medium model for finer texture and is slower but sharper. Classic skips AI entirely and uses step-wise resampling with an unsharp mask, so it runs instantly and works with no internet connection.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa5" id="fq5">Does it add a watermark?
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div class="faq-a" id="fa5" role="region" aria-labelledby="fq5"><p>Never. Downloads are clean, full-resolution files with no watermark, badge or attribution baked into the pixels.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa6" id="fq6">Why is the first upscale slower?
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div class="faq-a" id="fa6" role="region" aria-labelledby="fq6"><p>The first run has to download the TensorFlow.js runtime and the neural network weights, which can be a few tens of megabytes. Those files are cached by your browser, so every upscale after the first one starts almost immediately.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa7" id="fq7">Can I upscale photos on my phone?
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div class="faq-a" id="fa7" role="region" aria-labelledby="fq7"><p>Yes. PixelBoost runs in any modern mobile browser, including Safari on iPhone and Chrome on Android, and supports touch on the comparison slider. Very large 4x jobs are slower on phones, so 2x or Fast AI is recommended there.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa8" id="fq8">Which formats are supported?
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div class="faq-a" id="fa8" role="region" aria-labelledby="fq8"><p>You can upload JPG, JPEG, PNG, WebP, BMP and animated GIF (the first frame is used). Results export as PNG, JPG or WebP, and transparency is preserved when you export to PNG or WebP.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa9" id="fq9">Can it fix blurry photos?
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div class="faq-a" id="fa9" role="region" aria-labelledby="fq9"><p>It can sharpen and unblur image detail that is faint but still present, because an AI image enlarger predicts plausible texture from what remains. It cannot recover subject motion, focus or camera shake that destroyed the detail in the first place.</p></div>
+      </div>
+      <div class="faq-item">
+        <h3 style="margin:0"><button class="faq-q" type="button" aria-expanded="false" aria-controls="fa10" id="fq10">Does it work offline?
+          <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+        <div class="faq-a" id="fa10" role="region" aria-labelledby="fq10"><p>After the first successful AI run the scripts and model are cached, so you can keep upscaling without a connection. Classic mode needs no download at all and works offline from the moment the page loads.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLOSING CTA ===== -->
+<section class="sec" style="padding-top:0" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta-band">
+      <h2 id="cta-title">Ready to sharpen your images?</h2>
+      <p>Drop a photo in, pick 2x or 4x, and download a clean high-resolution file in seconds.</p>
+      <button class="btn" type="button" data-scroll="#upscaler">Upscale an image — it’s free</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <a class="logo" href="#top" aria-label="PixelBoost home">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="url(#lg2)"/>
+            <path d="M8 21h5v4H8zM13.5 15.5h5V25h-5zM19 10h5v15h-5z" fill="#fff"/>
+            <defs><linearGradient id="lg2" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#4F46E5"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+          </svg>
+          <span>Pixel<b>Boost</b></span>
+        </a>
+        <p>A free AI image upscaler that enlarges photos 2x and 4x entirely inside your browser. No upload, no watermark, no account.</p>
+      </div>
+
+      <div>
+        <h4>Tool</h4>
+        <ul>
+          <li><a href="#upscaler">AI image upscaler</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#use-cases">Use cases</a></li>
+          <li><a href="#guide">Upscaling guide</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><button class="foot-link" type="button" data-dialog="privacy">Privacy Policy</button></li>
+          <li><button class="foot-link" type="button" data-dialog="terms">Terms of Use</button></li>
+          <li><button class="foot-link" type="button" data-dialog="cookies">Cookie Policy</button></li>
+          <li><button class="foot-link" type="button" data-dialog="contact">Contact</button></li>
+          <li><button class="foot-link" type="button" data-dialog="dmca">DMCA</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Made for creators</h4>
+        <p class="foot-note">Built for photographers, sellers, editors and anyone who needs one more stop of resolution — without handing their photos to a server.</p>
+        <!-- Ad Slot H: Smartlink / Direct Link — set ADS.smartlinkUrl to enable -->
+        <a class="sponsored-link" id="smartlink" href="#" rel="sponsored noopener" target="_blank" hidden>Sponsored: Recommended tools</a>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>© <span id="year">2026</span> <span data-brand>PixelBoost</span>. All rights reserved.</span>
+      <span>Processing happens locally · <button class="foot-link" type="button" data-dialog="privacy" style="display:inline;color:var(--brand)">Privacy Policy</button></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== AD SLOT E — 160x600 SKYSCRAPER (wide screens only, ≥1400px) =====
+     Create in the Adsterra dashboard: Banner, 160x600. This slot is injected by JS ONLY when the
+     viewport is 1400px or wider — below that the ad code is never requested, so no invisible
+     impressions are served. Set ADS.sky160 to enable it. -->
+<div id="skyscraper-rail" aria-hidden="false">
+  <div class="ad-slot ad-e" id="ad-e" data-ad="sky" aria-label="Advertisement">
+    <span class="ad-label">Advertisement</span>
+    <div class="ad-frame"></div>
+  </div>
+</div>
+
+<!-- ===== LEGAL DIALOGS (one file site: policies open as <dialog>) ===== -->
+<dialog id="privacy" aria-labelledby="privacy-t">
+  <div class="dlg-head"><h2 id="privacy-t">Privacy Policy</h2>
+    <button class="icon-btn" type="button" data-close aria-label="Close privacy policy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dlg-body">
+    <h3>Your images stay on your device</h3>
+    <p>PixelBoost processes images entirely locally in your browser using JavaScript and WebGL. <strong>Your photos are never uploaded to a server, never transmitted to us and never stored by us.</strong> When you close or refresh the tab, the image data is discarded. We have no database of uploads because no upload ever takes place.</p>
+    <h3>Information we do collect</h3>
+    <p>We do not require an account and we do not ask for your name or email. We may receive standard, aggregated technical data such as browser type, approximate country and page views through privacy-respecting analytics, which we use only to understand which features are popular and to keep the site fast.</p>
+    <h3>Advertising and cookies (Adsterra)</h3>
+    <p>PixelBoost displays advertising to stay free. <strong>Third-party advertising partners, including Adsterra, may use cookies and similar technologies (such as web beacons or device identifiers) to serve and measure ads</strong>, to personalise the advertising you see, to prevent the same ad showing repeatedly, and to measure the performance of campaigns. These cookies are set by Adsterra or its partners, not by us, and are subject to Adsterra’s own privacy policy. You can opt out of interest-based advertising, or restrict cookies generally, through your browser settings and through the ad network’s opt-out tools. Blocking ads does not affect the upscaler — every feature of the tool works with an ad blocker enabled.</p>
+    <h3>Local storage</h3>
+    <p>We store a small preference in your browser’s local storage: your light/dark theme choice. It never leaves your device and you can clear it at any time from your browser settings.</p>
+    <h3>Children’s privacy</h3>
+    <p>The service is not directed at children under 13, and we do not knowingly collect personal information from them.</p>
+    <h3>Changes and contact</h3>
+    <p>We may update this policy occasionally by posting the new version on this page. Questions about your privacy can be sent to the site owner at <strong>privacy@example.com</strong> <!-- CHANGE THIS to your real contact email -->.</p>
+  </div>
+</dialog>
+
+<dialog id="terms" aria-labelledby="terms-t">
+  <div class="dlg-head"><h2 id="terms-t">Terms of Use</h2>
+    <button class="icon-btn" type="button" data-close aria-label="Close terms of use"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dlg-body">
+    <h3>1. The service</h3>
+    <p>PixelBoost provides a browser-based image upscaling tool, free of charge, on an “as is” and “as available” basis. We may change, suspend or discontinue any part of the service at any time.</p>
+    <h3>2. Your content</h3>
+    <p>You retain full ownership of every image you process. Because processing is local, we never receive your files. You are solely responsible for ensuring you have the right to process and use the images you upload, and for keeping your own backups of important originals.</p>
+    <h3>3. Acceptable use</h3>
+    <p>You agree not to use the service to infringe copyright, trademark or privacy rights, to create misleading or fraudulent imagery, or to attempt to disrupt, reverse engineer in a harmful way, or overload the service.</p>
+    <h3>4. Intellectual property</h3>
+    <p>The PixelBoost name, logo, interface and code are owned by the site operator. Outputs generated from your own images belong to you; we claim no rights over them.</p>
+    <h3>5. Limitation of liability</h3>
+    <p>To the maximum extent permitted by law, the site operator is not liable for any indirect, incidental or consequential damages, or for loss of data or profits arising from use of the service. Always keep the original of any photograph that matters to you.</p>
+    <h3>6. Advertising</h3>
+    <p>The service is supported by third-party advertising, including Adsterra. Ads are clearly labelled and are never presented as part of the tool’s own interface.</p>
+    <h3>7. Governing law</h3>
+    <p>These terms are governed by the laws applicable at the operator’s principal place of business, without regard to conflict-of-law rules.</p>
+    <h3>8. Contact</h3>
+    <p>Questions about these terms: <strong>legal@example.com</strong> <!-- CHANGE THIS to your real contact email -->.</p>
+  </div>
+</dialog>
+
+<dialog id="cookies" aria-labelledby="cookies-t">
+  <div class="dlg-head"><h2 id="cookies-t">Cookie Policy</h2>
+    <button class="icon-btn" type="button" data-close aria-label="Close cookie policy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dlg-body">
+    <h3>What we set</h3>
+    <p>We set one item of local storage, not a cookie: your theme preference (light or dark). It is functional, first-party and only remembers your own display choice.</p>
+    <h3>What our advertising partners set</h3>
+    <p>Adsterra and other third-party advertising partners may set cookies or use similar technologies to deliver, cap and measure advertising, to detect fraud, and to remember that you have already seen a particular ad. These are advertising cookies. They do not give us access to your images — your images never leave your device.</p>
+    <h3>Managing cookies</h3>
+    <p>You can delete or block cookies in your browser settings at any time; most browsers let you block third-party cookies only. Blocking ads will remove the advertising that funds the site but will not disable the upscaler.</p>
+    <h3>More information</h3>
+    <p>See our Privacy Policy for full details, or contact <strong>privacy@example.com</strong> <!-- CHANGE THIS to your real contact email -->.</p>
+  </div>
+</dialog>
+
+<dialog id="contact" aria-labelledby="contact-t">
+  <div class="dlg-head"><h2 id="contact-t">Contact</h2>
+    <button class="icon-btn" type="button" data-close aria-label="Close contact dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dlg-body">
+    <h3>Talk to us</h3>
+    <p>Feature requests, bug reports, partnership enquiries and press: <strong>hello@example.com</strong> <!-- CHANGE THIS to your real contact email -->. We read everything, though replies can take a couple of business days.</p>
+    <h3>Before you write</h3>
+    <ul>
+      <li>Include your browser and device if something failed mid-upscale.</li>
+      <li>For a stuck first run, try Classic mode — it needs no download.</li>
+      <li>Privacy requests (deletion, access) go to <strong>privacy@example.com</strong>.</li>
+    </ul>
+    <h3>Advertising</h3>
+    <p>Advertising on this site is managed through Adsterra. For site-wide sponsorship enquiries, use the address above with the subject line “Sponsorship”.</p>
+  </div>
+</dialog>
+
+<dialog id="dmca" aria-labelledby="dmca-t">
+  <div class="dlg-head"><h2 id="dmca-t">DMCA / Takedown</h2>
+    <button class="icon-btn" type="button" data-close aria-label="Close DMCA dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dlg-body">
+    <h3>Our position</h3>
+    <p>PixelBoost does not host, store, publish or view your images. Every file is processed locally in your own browser, so we cannot remove content from a server — there is no server copy to remove. Files are discarded when you close the tab.</p>
+    <h3>Reporting infringement</h3>
+    <p>If you believe content displayed <em>on this website</em> (text, logos, screenshots or code) infringes your rights, email <strong>dmca@example.com</strong> <!-- CHANGE THIS to your real contact email --> with: a description of the work, the URL of the material, your contact details, a good-faith statement, and a physical or electronic signature. We respond to complete notices promptly.</p>
+    <h3>Counter-notice</h3>
+    <p>If your content was used as input by someone else without permission, the remedy lies with the party who uploaded it; we never receive those files. We are happy to assist rightsholders in identifying how the tool works if that helps an investigation.</p>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite" data-kind="info"></div>
+
+<script>
+/* ============================================================================
+   PIXELBOOST — MAIN SCRIPT
+   ----------------------------------------------------------------------------
+   >>> CHANGE THE BRAND HERE (also update <title> and the header/footer text) <<<
+   ========================================================================== */
+const BRAND = "PixelBoost";
+const BRAND_FILE = "pixelboost"; // used in download filenames: name_pixelboost_2x.png
+
+/* ============================================================================
+   AD CONFIG — paste your Adsterra keys in ONE place
+   ----------------------------------------------------------------------------
+   • enabled:false            → no ad code is requested at all (great for local testing)
+   • any key still "PASTE_KEY"→ that slot is skipped and its space collapses
+   • bannerHost               → Adsterra's invoke.js domain (they change it; keep it here)
+   ========================================================================== */
+const ADS = {
+  enabled: true,
+  bannerHost: "www.example.com",              // ← Adsterra's banner domain, e.g. "highperformanceformat.com"
+  leaderboard728: { key: "PASTE_KEY", width: 728, height: 90 },
+  mobile320:      { key: "PASTE_KEY", width: 320, height: 50 },
+  rect300:        { key: "PASTE_KEY", width: 300, height: 250 },
+  banner468:      { key: "PASTE_KEY", width: 468, height: 60 },
+  sky160:         { key: "PASTE_KEY", width: 160, height: 600 },
+  nativeBanner:   { scriptSrc: "PASTE_FULL_SCRIPT_URL", containerId: "PASTE_CONTAINER_ID" },
+  socialBarSrc:   "PASTE_FULL_SCRIPT_URL",
+  popunderSrc:    "",   // leave empty to disable (see note in Adsterra loader below)
+  smartlinkUrl:    ""    // leave empty to hide the footer sponsored link
+};
+
+/* ===== HELPERS ===== */
+const $ = (s, r) => (r || document).querySelector(s);
+const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+const raf = () => new Promise(r => requestAnimationFrame(() => r()));
+const nextFrame = () => new Promise(r => setTimeout(r, 0));
+const fmtBytes = b => b < 1024 ? b + " B" : b < 1048576 ? (b / 1024).toFixed(0) + " KB" : (b / 1048576).toFixed(1) + " MB";
+const fmtPx = (w, h) => w.toLocaleString() + " × " + h.toLocaleString() + " px";
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+const toastEl = $("#toast");
+let toastTimer = null;
+function toast(msg, kind) {
+  try {
+    toastEl.textContent = msg;
+    toastEl.dataset.kind = kind || "info";
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 4000);
+  } catch (e) { /* never break the tool */ }
+}
+function say(msg) { const l = $("#live-status"); if (l) l.textContent = msg; }
+
+/* ===== THEME (light / dark, respects system, saved in localStorage) ===== */
+(function theme() {
+  const root = document.documentElement;
+  const btn = $("#theme-toggle");
+  const icon = $("#theme-icon");
+  const stored = (() => { try { return localStorage.getItem("pb-theme"); } catch (e) { return null; } })();
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const start = stored || (prefersDark ? "dark" : "light");
+
+  function apply(t) {
+    root.setAttribute("data-theme", t);
+    const dark = t === "dark";
+    btn.setAttribute("aria-pressed", String(dark));
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    icon.innerHTML = dark
+      ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
+      : '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
+    const meta = document.querySelector('meta[name="theme-color"]:not([media])');
+    if (meta) meta.setAttribute("content", dark ? "#0B0F19" : "#4F46E5");
+  }
+  apply(start);
+  btn.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    apply(next);
+    try { localStorage.setItem("pb-theme", next); } catch (e) {}
+  });
+})();
+
+/* ===== MOBILE NAV ===== */
+(function nav() {
+  const toggle = $("#nav-toggle");
+  const menu = $("#nav-menu");
+  if (!toggle || !menu) return;
+  const setOpen = open => {
+    menu.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  toggle.addEventListener("click", () => setOpen(!menu.classList.contains("open")));
+  menu.addEventListener("click", e => { if (e.target.closest("a,button")) setOpen(false); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.classList.contains("open")) { setOpen(false); toggle.focus(); }
+  });
+  document.addEventListener("click", e => {
+    if (menu.classList.contains("open") && !e.target.closest("#nav-menu,#nav-toggle")) setOpen(false);
+  });
+})();
+
+/* ===== SMOOTH SCROLL BUTTONS ===== */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-scroll]");
+  if (!b) return;
+  const t = document.querySelector(b.dataset.scroll);
+  if (t) { t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
+});
+
+/* ===== FAQ ACCORDION ===== */
+$$(".faq-q").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const item = btn.closest(".faq-item");
+    const open = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!open));
+    item.classList.toggle("open", !open);
+    const panel = item.querySelector(".faq-a");
+    panel.style.maxHeight = open ? "0px" : panel.scrollHeight + "px";
+  });
+});
+
+/* ===== DIALOGS + DEEPLINK HASH (#privacy, #terms, #cookies, #contact, #dmca) ===== */
+(function dialogs() {
+  const openDlg = id => {
+    const d = document.getElementById(id);
+    if (!d || typeof d.showModal !== "function") return;
+    if (!d.open) d.showModal();
+    if (location.hash.slice(1) !== id) history.replaceState(null, "", "#" + id);
+  };
+  const closeDlg = d => {
+    if (d.open) d.close();
+    if (["privacy", "terms", "cookies", "contact", "dmca"].includes(location.hash.slice(1))) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  };
+  document.addEventListener("click", e => {
+    const opener = e.target.closest("[data-dialog]");
+    if (opener) { e.preventDefault(); openDlg(opener.dataset.dialog); return; }
+    const closer = e.target.closest("[data-close]");
+    if (closer) { closeDlg(closer.closest("dialog")); return; }
+  });
+  $$("dialog").forEach(d => {
+    d.addEventListener("click", e => { if (e.target === d) closeDlg(d); }); // backdrop click
+    d.addEventListener("close", () => {
+      if (["privacy", "terms", "cookies", "contact", "dmca"].includes(location.hash.slice(1))) {
+        history.replaceState(null, "", location.pathname + location.search);
+      }
+    });
+  });
+  const initial = location.hash.slice(1);
+  if (["privacy", "terms", "cookies", "contact", "dmca"].includes(initial)) {
+    window.addEventListener("load", () => setTimeout(() => openDlg(initial), 120));
+  }
+  window.addEventListener("hashchange", () => {
+    const h = location.hash.slice(1);
+    if (["privacy", "terms", "cookies", "contact", "dmca"].includes(h)) openDlg(h);
+  });
+})();
+
+$("#year").textContent = new Date().getFullYear();
+$$("[data-brand]").forEach(el => { el.textContent = BRAND; });
+
+/* ============================================================================
+   AD SYSTEM
+   ----------------------------------------------------------------------------
+   • One banner per <iframe srcdoc> so each gets its own `atOptions` global
+     (Adsterra's iframe format writes a global; several on one page would clash).
+   • IntersectionObserver (rootMargin 200px) injects a slot only when it is
+     about to be seen; every slot is injected exactly once.
+   • Every slot reserves its exact box first → zero CLS.
+   • All of it is wrapped in try/catch: ad blockers, offline or bad keys can
+     never break the upscaler.
+   ========================================================================== */
+const AdSystem = (function () {
+  const ready = ADS.enabled === true;
+  const realKey = v => typeof v === "string" && v.length > 0 && v !== "PASTE_KEY";
+  const isPlaceholder = v => typeof v === "string" && (v === "" || v === "PASTE_KEY" || v.indexOf("PASTE_") === 0);
+
+  function collapse(slot) { if (slot) slot.classList.add("is-collapsed"); }
+
+  function markBlocked(slot, note) {
+    const frame = slot && slot.querySelector(".ad-frame");
+    if (!frame || frame.querySelector("iframe")) return;
+    frame.innerHTML = "";
+    const p = document.createElement("p");
+    p.className = "ad-note";
+    p.textContent = note || ("Ads keep " + BRAND + " free. Please consider whitelisting us.");
+    frame.appendChild(p);
+  }
+
+  /* Renders one banner inside its own sandbox-free iframe (srcdoc isolation). */
+  function renderBanner(slot, cfg) {
+    return new Promise(resolve => {
+      try {
+        if (!ready || !cfg || !realKey(cfg.key) || !ADS.bannerHost || ADS.bannerHost.indexOf("example") > -1) {
+          collapse(slot); resolve(false); return;
+        }
+        const frame = slot.querySelector(".ad-frame");
+        if (!frame || frame.querySelector("iframe")) { resolve(true); return; }
+        const html =
+          '<!doctype html><html><head><meta charset="utf-8">' +
+          '<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style></head><body>' +
+          '<script type="text/javascript">window.atOptions={"key":"' + cfg.key + '","format":"iframe",' +
+          '"height":' + cfg.height + ',"width":' + cfg.width + ',"params":{}};<\/script>' +
+          '<script type="text/javascript" src="//' + ADS.bannerHost + '/invoke.js"><\/script>' +
+          '</body></html>';
+        const iframe = document.createElement("iframe");
+        iframe.width = String(cfg.width);
+        iframe.height = String(cfg.height);
+        iframe.setAttribute("frameborder", "0");
+        iframe.setAttribute("scrolling", "no");
+        iframe.setAttribute("loading", "lazy");
+        iframe.setAttribute("title", "Advertisement");
+        iframe.style.width = "100%";
+        iframe.style.height = cfg.height + "px";
+        iframe.srcdoc = html;
+        iframe.addEventListener("error", () => markBlocked(slot));
+        frame.appendChild(iframe);
+        resolve(true);
+      } catch (err) { markBlocked(slot); resolve(false); }
+    });
+  }
+
+  /* Native banner: one script tag pointing at the container Adsterra gave you. */
+  function renderNative(slot) {
+    return new Promise(resolve => {
+      try {
+        if (!ready || isPlaceholder(ADS.nativeBanner.scriptSrc) || isPlaceholder(ADS.nativeBanner.containerId)) {
+          collapse(slot); resolve(false); return;
+        }
+        const holder = document.getElementById(ADS.nativeBanner.containerId) || $("#native-slot");
+        if (!holder) { collapse(slot); resolve(false); return; }
+        const s = document.createElement("script");
+        s.src = ADS.nativeBanner.scriptSrc;
+        s.async = true;
+        s.onerror = () => markBlocked(slot);
+        document.body.appendChild(s);
+        resolve(true);
+      } catch (e) { resolve(false); }
+    });
+  }
+
+  /* Inject a raw <script> once (social bar / popunder / smartlink). */
+  function injectScript(src, onErr) {
+    return new Promise(resolve => {
+      try {
+        if (!src || isPlaceholder(src)) { resolve(false); return; }
+        const s = document.createElement("script");
+        s.src = src; s.async = true;
+        s.onload = () => resolve(true);
+        s.onerror = () => { try { onErr && onErr(); } catch (e) {} resolve(false); };
+        document.body.appendChild(s);
+      } catch (e) { resolve(false); }
+    });
+  }
+
+  /* Observe a slot; inject once, only when within 200px of the viewport. */
+  function lazy(slot, loader) {
+    if (!slot) return;
+    let done = false;
+    const run = () => {
+      if (done) return;
+      done = true;
+      try { if (_io) _io.unobserve(slot); } catch (e) {}
+      Promise.resolve().then(() => loader(slot));
+    };
+    if (!("IntersectionObserver" in window)) { run(); return; }
+    slot.__run = run;
+    getIO().observe(slot);
+  }
+  let _io = null;
+  function getIO() {
+    if (!_io) {
+      _io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting && en.target.__run) en.target.__run(); });
+      }, { rootMargin: "200px" });
+    }
+    return _io;
+  }
+
+  function init() {
+    try {
+      if (!ready) { $$(".ad-slot").forEach(collapse); return; }
+
+      const A = $("#ad-a"), B = $("#ad-b"), C = $("#ad-c"), D = $("#ad-d");
+      if (A) A.querySelector(".ad-frame").style.setProperty("--ad-w", window.innerWidth >= 768 ? "728px" : "320px");
+      if (A) A.querySelector(".ad-frame").style.setProperty("--ad-h", window.innerWidth >= 768 ? "90px" : "50px");
+
+      const idle = window.requestIdleCallback || (cb => setTimeout(cb, 1500));
+
+      // Slots A + B are the money slots: only after load + idle so they never
+      // delay the tool becoming usable (Core Web Vitals stay green).
+      const startPrimary = () => idle(() => {
+        lazy(A, () => renderBanner(A, window.innerWidth >= 768 ? ADS.leaderboard728 : ADS.mobile320));
+        lazy(B, () => renderBanner(B, ADS.rect300));
+      });
+      if (document.readyState === "complete") startPrimary();
+      else window.addEventListener("load", startPrimary, { once: true });
+
+      // Native banner + mid-page banner: pure viewport-driven lazy loading.
+      lazy(C, renderNative);
+      lazy(D, () => renderBanner(D, window.innerWidth >= 768 ? ADS.banner468 : ADS.rect300));
+
+      // Skyscraper: only ever requested at >=1400px wide (never a hidden impression).
+      if (window.matchMedia("(min-width:1400px)").matches) {
+        lazy($("#ad-e"), () => renderBanner($("#ad-e"), ADS.sky160));
+      }
+
+      // Social bar, 3 seconds after load.
+      window.addEventListener("load", () => setTimeout(() => {
+        injectScript(ADS.socialBarSrc, () => {});
+      }, 3000), { once: true });
+
+      // Popunder — OPTIONAL and off by default.
+      // RECOMMENDATION: in the Adsterra dashboard set a frequency cap of
+      // 1 per 24 hours per user. Aggressive popunders hurt return visits and SEO.
+      if (ADS.popunderSrc && !isPlaceholder(ADS.popunderSrc)) {
+        window.addEventListener("load", () => setTimeout(() => injectScript(ADS.popunderSrc), 6000), { once: true });
+      }
+
+      // Smartlink / direct link in the footer.
+      const sl = $("#smartlink");
+      if (sl && ADS.smartlinkUrl && !isPlaceholder(ADS.smartlinkUrl)) {
+        sl.href = ADS.smartlinkUrl; sl.hidden = false;
+      }
+    } catch (e) { /* ads must never break the page */ }
+  }
+
+  return { init, renderBanner, lazy, collapse, markBlocked, injectScript, realKey };
+})();
+AdSystem.init();
+
+/* ============================================================================
+   APP STATE
+   ========================================================================== */
+const S = {
+  file: null, name: "", base: "", type: "",
+  srcCanvas: null, w: 0, h: 0, hasAlpha: false, autoResized: false,
+  scale: 2, mode: "fast", fmt: "png", quality: 92, sharpen: 40, aiSharpen: false,
+  queue: [], processing: false, abort: null, slowTipShown: false,
+  result: null, objectUrl: null
+};
+
+const el = {
+  drop: $("#state-drop"), work: $("#state-work"), prog: $("#state-progress"), result: $("#state-result"),
+  dz: $("#dropzone"), input: $("#file-input"),
+  thumb: $("#preview-thumb"), fname: $("#file-name"), dims: $("#file-dims"),
+  out: $("#out-size"), limit: $("#limit-slot"),
+  up: $("#upscale-btn"), cancel: $("#cancel-btn"),
+  bar: $("#progress-bar"), fill: $("#bar-fill"), pct: $("#progress-pct"),
+  step: $("#step-text"), pTitle: $("#progress-title"), eLabel: $("#engine-label")
+};
+
+function setState(name) {
+  el.drop.hidden = name !== "drop";
+  el.work.hidden = name !== "work";
+  el.prog.hidden = name !== "progress";
+  el.result.hidden = name !== "result";
+}
+
+/* ===== INPUT HANDLING: browse, drag & drop, paste ===== */
+const OK_TYPES = ["image/jpeg", "image/png", "image/webp", "image/bmp", "image/gif"];
+const OK_EXT = ["jpg", "jpeg", "png", "webp", "bmp", "gif"];
+const MAX_BYTES = 10 * 1024 * 1024;
+
+function validateFile(f) {
+  const ext = (f.name.split(".").pop() || "").toLowerCase();
+  const typeOk = OK_TYPES.includes(f.type) || (f.type === "" && OK_EXT.includes(ext)) || (f.type === "image/gif" && OK_EXT.includes(ext));
+  if (!typeOk && !OK_EXT.includes(ext)) {
+    return "“" + f.name + "” isn’t a supported format. Please use JPG, PNG, WebP, BMP or GIF.";
+  }
+  if (f.size > MAX_BYTES) {
+    return "“" + f.name + "” is " + fmtBytes(f.size) + ". The limit is 10 MB — try exporting a smaller copy first.";
+  }
+  return null;
+}
+
+async function decodeFile(f) {
+  const url = URL.createObjectURL(f);
+  try {
+    let bmp = null;
+    try { bmp = await createImageBitmap(f, { imageOrientation: "from-image" }); }
+    catch (e1) {
+      try { bmp = await createImageBitmap(f); }            // EXIF applied by the decoder
+      catch (e2) { bmp = null; }
+    }
+    if (bmp) return { source: bmp, url: url, w: bmp.width, h: bmp.height, revocable: true };
+    const img = new Image();
+    img.decoding = "async";
+    img.src = url;
+    await img.decode();
+    return { source: img, url: url, w: img.naturalWidth, h: img.naturalHeight, revocable: false };
+  } catch (err) {
+    try { URL.revokeObjectURL(url); } catch (e) {}
+    throw new Error("That file could not be decoded as an image. It may be corrupt or use an unsupported codec.");
+  }
+}
+
+function toCanvas(source, w, h) {
+  const c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const ctx = c.getContext("2d", { willReadFrequently: false });
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(source, 0, 0, w, h);
+  return c;
+}
+
+/* Detect real transparency (separate alpha pass is applied later). */
+async function detectAlpha(canvas) {
+  const w = canvas.width, h = canvas.height;
+  const sample = document.createElement("canvas");
+  const big = w * h > 6e6;
+  const sw = big ? 512 : w, sh = big ? Math.max(1, Math.round(512 * h / w)) : h;
+  sample.width = sw; sample.height = sh;
+  const sctx = sample.getContext("2d", { willReadFrequently: true });
+  sctx.drawImage(canvas, 0, 0, sw, sh);
+  try {
+    const d = sctx.getImageData(0, 0, sw, sh).data;
+    for (let i = 3; i < d.length; i += 4) if (d[i] < 255) return true;
+  } catch (e) { return false; }
+  return false;
+}
+
+async function handleFiles(list) {
+  const files = Array.from(list || []).filter(f => f && (f.type || f.name));
+  if (!files.length) return;
+  const err = validateFile(files[0]);
+  if (err) { toast(err, "error"); say(err); return; }
+
+  try {
+    const dec = await decodeFile(files[0]);
+    if (S.objectUrl) { try { URL.revokeObjectURL(S.objectUrl); } catch (e) {} }
+    S.objectUrl = dec.url;
+    S.file = files[0];
+    S.name = files[0].name;
+    S.base = S.name.replace(/\.[^.]+$/, "");
+    S.type = files[0].type || ("image/" + (S.name.split(".").pop() || "png").toLowerCase());
+    S.autoResized = false;
+    S.srcCanvas = toCanvas(dec.source, dec.w, dec.h);
+    S.w = dec.w; S.h = dec.h;
+    if (dec.source.close) { try { dec.source.close(); } catch (e) {} }
+    S.hasAlpha = await detectAlpha(S.srcCanvas);
+    if (S.hasAlpha && (S.fmt === "jpg")) { /* JPG has no alpha: warn once on export */ }
+
+    el.thumb.src = S.objectUrl;
+    el.thumb.alt = "Thumbnail preview of " + S.name;
+    el.fname.textContent = S.name;
+    el.dims.textContent = fmtPx(S.w, S.h) + " · " + fmtBytes(files[0].size) + (S.hasAlpha ? " · transparency" : "");
+
+    // batch queue: everything after the first file (max 5 items in total)
+    if (files.length > 1) enqueue(files.slice(1));
+    setState("work");
+    refreshLimits();
+    updateEstimate();
+    say("Image loaded, " + fmtPx(S.w, S.h) + ". Choose your settings and press Upscale Image.");
+    $("#tool-card").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+  } catch (e) {
+    toast(e.message || "Sorry, we couldn’t read that image.", "error");
+  }
+}
+
+el.dz.addEventListener("click", () => el.input.click());
+el.dz.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") { e.preventDefault(); el.input.click(); }
+});
+el.input.addEventListener("change", e => { handleFiles(e.target.files); e.target.value = ""; });
+["dragenter", "dragover"].forEach(t => el.dz.addEventListener(t, e => {
+  e.preventDefault(); e.stopPropagation(); el.dz.classList.add("dragover");
+}));
+["dragleave", "drop"].forEach(t => el.dz.addEventListener(t, e => {
+  e.preventDefault(); e.stopPropagation(); el.dz.classList.remove("dragover");
+}));
+el.dz.addEventListener("drop", e => { if (e.dataTransfer && e.dataTransfer.files) handleFiles(e.dataTransfer.files); });
+document.addEventListener("dragover", e => e.preventDefault());
+document.addEventListener("drop", e => {
+  e.preventDefault();
+  if (e.target.closest("#dropzone")) return;
+  if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) handleFiles(e.dataTransfer.files);
+});
+document.addEventListener("paste", e => {
+  if (!e.clipboardData) return;
+  const items = e.clipboardData.files;
+  if (items && items.length) { e.preventDefault(); handleFiles(items); }
+});
+$("#replace-btn").addEventListener("click", () => el.input.click());
+
+/* ===== SETTINGS ===== */
+function segment(group, attr, onPick) {
+  $$("[data-" + attr + "]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const val = btn.dataset[attr];
+      $$("[data-" + attr + "]", btn.parentElement).forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+      onPick(val);
+    });
+  });
+}
+segment("scale", "scale", v => { S.scale = parseInt(v, 10); refreshLimits(); updateEstimate(); });
+segment("mode", "mode", v => { S.mode = v; refreshLimits(); updateEstimate(); });
+segment("fmt", "fmt", v => {
+  S.fmt = v;
+  $("#quality-note").textContent = v === "png" ? "(ignored for PNG)" : "(JPG/WebP)";
+  updateEstimate();
+});
+
+function bindRange(id, key, labelId) {
+  const r = $(id), lab = $(labelId);
+  const sync = () => {
+    const v = parseInt(r.value, 10);
+    S[key] = v;
+    if (lab) lab.textContent = v;
+    r.style.setProperty("--fill", ((v - r.min) / (r.max - r.min) * 100) + "%");
+    if (key === "sharpen") updateEstimate();
+  };
+  r.addEventListener("input", sync);
+  sync();
+}
+bindRange("#sharpen", "sharpen", "#sharpen-val");
+bindRange("#quality", "quality", "#quality-val");
+$("#ai-sharpen").addEventListener("change", e => { S.aiSharpen = e.target.checked; });
+
+/* Output size + estimated file size (updates live with every setting) */
+function estimateBytes(w, h, fmt, q) {
+  const px = w * h;
+  if (fmt === "image/png") return Math.round(px * (S.hasAlpha ? 1.5 : 1.15));
+  const jq = Math.pow(q / 100, 1.6);
+  const base = px * 0.34 * jq;
+  return Math.round(fmt === "image/webp" ? base * 0.72 : base);
+}
+function outDims() {
+  const scale = S.mode === "classic" ? S.scale : S.scale;
+  return { w: S.w * scale, h: S.h * scale };
+}
+function updateEstimate() {
+  if (!S.w) return;
+  const d = outDims();
+  const bytes = estimateBytes(d.w, d.h, mimeFor(S.fmt), S.quality);
+  el.out.textContent = fmtPx(d.w, d.h) + "  ·  est. " + fmtBytes(bytes);
+}
+function mimeFor(f) { return f === "jpg" ? "image/jpeg" : f === "webp" ? "image/webp" : "image/png"; }
+
+/* ===== SAFETY LIMITS ===== */
+function limitsFor(scale, mode) {
+  if (mode === "classic") return { w: Math.floor(8000 / scale), h: Math.floor(8000 / scale) };
+  return scale === 2 ? { w: 2000, h: 2000 } : { w: 1000, h: 1000 };
+}
+function needsResize() {
+  const L = limitsFor(S.scale, S.mode);
+  return S.w > L.w || S.h > L.h;
+}
+function refreshLimits() {
+  if (!S.w) return;
+  el.limit.innerHTML = "";
+  if (!needsResize()) return;
+  const L = limitsFor(S.scale, S.mode);
+  const box = document.createElement("div");
+  box.className = "limit-msg";
+  const p = document.createElement("span");
+  p.innerHTML = "<strong>That image is too large for this mode.</strong> " +
+    (S.mode === "classic"
+      ? "Classic mode caps the output at 8000 × 8000 px, so the input must fit in " + fmtPx(L.w, L.h) + "."
+      : (S.mode === "best" ? "Best AI" : "Fast AI") + " " + S.scale + "x accepts inputs up to " + fmtPx(L.w, L.h) + " to keep your browser stable.") +
+    " Your image is " + fmtPx(S.w, S.h) + ".";
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "btn btn-ghost btn-sm";
+  btn.textContent = "Auto-resize and continue";
+  btn.addEventListener("click", () => {
+    const L2 = limitsFor(S.scale, S.mode);
+    const r = Math.min(L2.w / S.w, L2.h / S.h);
+    const nw = Math.max(1, Math.round(S.w * r)), nh = Math.max(1, Math.round(S.h * r));
+    const old = { w: S.w, h: S.h, canvas: S.srcCanvas };
+    S.srcCanvas = toCanvas(S.srcCanvas, nw, nh);
+    S.w = nw; S.h = nh; S.autoResized = true;
+    el.dims.textContent = fmtPx(nw, nh) + " · resized from " + fmtPx(old.w, old.h);
+    toast("Input resized to " + fmtPx(nw, nh) + " so it fits this mode.", "ok");
+    refreshLimits(); updateEstimate();
+  });
+  box.appendChild(p); box.appendChild(btn);
+  el.limit.appendChild(box);
+}
+
+/* ============================================================================
+   CLASSIC ENGINE — step-wise resampling + unsharp mask (no AI, no network)
+   ========================================================================== */
+function drawScaled(src, w, h) {
+  const c = document.createElement("canvas");
+  c.width = Math.max(1, Math.round(w));
+  c.height = Math.max(1, Math.round(h));
+  const ctx = c.getContext("2d");
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(src, 0, 0, c.width, c.height);
+  return c;
+}
+
+/* 3-tap (1,2,1) separable blur over RGB only — alpha is passed through untouched. */
+function blur3Pass(data, w, h, horizontal) {
+  const out = new Uint8ClampedArray(data.length);
+  if (horizontal) {
+    for (let y = 0; y < h; y++) {
+      const row = y * w * 4;
+      for (let x = 0; x < w; x++) {
+        const i = row + x * 4;
+        const l = x > 0 ? i - 4 : i;
+        const r = x < w - 1 ? i + 4 : i;
+        out[i] = (data[l] + (data[i] << 1) + data[r]) >> 2;
+        out[i + 1] = (data[l + 1] + (data[i + 1] << 1) + data[r + 1]) >> 2;
+        out[i + 2] = (data[l + 2] + (data[i + 2] << 1) + data[r + 2]) >> 2;
+        out[i + 3] = data[i + 3];
+      }
+    }
+  } else {
+    for (let y = 0; y < h; y++) {
+      const up = (y > 0 ? y - 1 : y) * w * 4;
+      const dn = (y < h - 1 ? y + 1 : y) * w * 4;
+      const row = y * w * 4;
+      for (let x = 0; x < w; x++) {
+        const i = row + x * 4, u = up + x * 4, d = dn + x * 4;
+        out[i] = (data[u] + (data[i] << 1) + data[d]) >> 2;
+        out[i + 1] = (data[u + 1] + (data[i + 1] << 1) + data[d + 1]) >> 2;
+        out[i + 2] = (data[u + 2] + (data[i + 2] << 1) + data[d + 2]) >> 2;
+        out[i + 3] = data[i + 3];
+      }
+    }
+  }
+  return out;
+}
+
+/* Unsharp mask, processed in row bands so 8000px outputs never allocate a
+   second full-frame buffer (protects against out-of-memory crashes). */
+async function unsharpMask(canvas, amount, onProgress) {
+  if (!amount || amount <= 0) return;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const w = canvas.width, h = canvas.height;
+  const k = (amount / 100) * 1.6;
+  const band = 1024;
+  const bands = Math.max(1, Math.ceil(h / band));
+  for (let b = 0; b < bands; b++) {
+    const y0 = b * band, y1 = Math.min(h, y0 + band);
+    const top = Math.max(0, y0 - 1), bot = Math.min(h, y1 + 1);
+    const id = ctx.getImageData(0, top, w, bot - top);
+    const orig = new Uint8ClampedArray(id.data);
+    const hz = blur3Pass(id.data, w, bot - top, true);
+    const bl = blur3Pass(hz, w, bot - top, false);
+    const d = id.data;
+    for (let y = top; y < bot; y++) {
+      if (y < y0 || y >= y1) { // leave overlapping guard rows untouched
+        const o = (y - top) * w * 4;
+        for (let x = 0; x < w * 4; x++) d[o + x] = orig[o + x];
+        continue;
+      }
+      const row = (y - top) * w * 4;
+      for (let x = row; x < row + w * 4; x += 4) {
+        d[x] = d[x] + k * (d[x] - bl[x]);
+        d[x + 1] = d[x + 1] + k * (d[x + 1] - bl[x + 1]);
+        d[x + 2] = d[x + 2] + k * (d[x + 2] - bl[x + 2]);
+        d[x + 3] = orig[x + 3];
+      }
+    }
+    ctx.putImageData(id, 0, top);
+    if (onProgress) onProgress((b + 1) / bands);
+    await nextFrame();
+  }
+}
+
+async function classicUpscale(srcCanvas, scale, sharpenAmount, onProgress) {
+  let cur = srcCanvas;
+  const steps = Math.round(Math.log2(scale));
+  for (let i = 0; i < steps; i++) {
+    cur = drawScaled(cur, cur.width * 2, cur.height * 2);
+    if (onProgress) onProgress((i + 1) / (steps + 1));
+    await nextFrame();
+  }
+  const tw = srcCanvas.width * scale, th = srcCanvas.height * scale;
+  if (cur.width !== tw || cur.height !== th) cur = drawScaled(cur, tw, th);
+  if (sharpenAmount > 0) {
+    if (onProgress) onProgress(0.85);
+    await unsharpMask(cur, sharpenAmount, p => onProgress(0.85 + p * 0.15));
+  }
+  if (onProgress) onProgress(1);
+  return cur;
+}
+
+/* If the AI model drops the alpha channel, rebuild it from a step-wise
+   resample of the original and merge the two back together. */
+function recombineAlpha(aiCanvas, srcCanvas) {
+  try {
+    const w = aiCanvas.width, h = aiCanvas.height;
+    const alphaSrc = drawScaled(srcCanvas, w, h);
+    const aCtx = alphaSrc.getContext("2d", { willReadFrequently: true });
+    const aData = aCtx.getImageData(0, 0, w, h).data;
+    const ctx = aiCanvas.getContext("2d", { willReadFrequently: true });
+    const img = ctx.getImageData(0, 0, w, h);
+    const d = img.data;
+    for (let i = 3; i < d.length; i += 4) d[i] = aData[i];
+    ctx.putImageData(img, 0, 0);
+  } catch (e) { /* alpha restore is best-effort */ }
+}
+
+/* ============================================================================
+   UPSCALER ENGINE — TensorFlow.js + UpscalerJS (ESRGAN), lazy-loaded on demand
+   ----------------------------------------------------------------------------
+   Official UMD builds (verified against upscalerjs.com docs):
+     @tensorflow/tfjs      → window.tf
+     upscaler              → window.Upscaler
+     esrgan-slim / medium  → window.ESRGANSlim2x / ESRGANSlim4x / ESRGANMedium2x / ESRGANMedium4x
+   Nothing here is fetched until the user presses "Upscale Image" for the first time.
+   ========================================================================== */
+const CDN = {
+  tf: "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js",
+  upscaler: "https://cdn.jsdelivr.net/npm/upscaler@1.0.0-beta.19/dist/browser/umd/upscaler.min.js"
+};
+const MODEL_PKG = { fast: "esrgan-slim", best: "esrgan-medium" };
+const MODEL_GLOBAL = {
+  fast: { 2: "ESRGANSlim2x", 4: "ESRGANSlim4x" },
+  best: { 2: "ESRGANMedium2x", 4: "ESRGANMedium4x" }
+};
+const MODEL_BUNDLE = { fast: "ESRGANSlim", best: "ESRGANMedium" };
+const AI = { backendTried: false, isWebGL: true, instances: {} };
+
+function loadScript(src, ms) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    let settled = false;
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true; reject(new Error("Timed out loading " + src));
+    }, ms || 45000);
+    s.src = src; s.async = true;
+    s.onload = () => { if (settled) return; settled = true; clearTimeout(timer); resolve(); };
+    s.onerror = () => { if (settled) return; settled = true; clearTimeout(timer); reject(new Error("Failed to load " + src)); };
+    document.head.appendChild(s);
+  });
+}
+
+function resolveModel(mode, scale) {
+  if (mode === "classic") return null;
+  const g = MODEL_GLOBAL[mode] && MODEL_GLOBAL[mode][scale];
+  if (g && window[g]) return window[g];
+  const bundle = window[MODEL_BUNDLE[mode]];
+  if (bundle && typeof bundle === "object") {
+    const k = scale === 2 ? "x2" : "x4";
+    if (bundle[k]) return bundle[k];
+    if (bundle[scale]) return bundle[scale];
+    if (bundle[scale + "x"]) return bundle[scale + "x"];
+    if (bundle[String(scale)]) return bundle[String(scale)];
+  }
+  // Last resort across UpscalerJS versions: scan globals for an ESRGAN model
+  // export that matches the requested scale (e.g. ESRGANSlim2x, esrgan-medium-4x).
+  const want = [scale + "x", "x" + scale];
+  const keys = Object.keys(window);
+  for (let i = 0; i < keys.length; i++) {
+    const k = keys[i];
+    if (k.length > 48 || !/esrgan/i.test(k)) continue;
+    const lk = k.toLowerCase();
+    if (want.every(w => lk.indexOf(w) === -1)) continue;
+    try {
+      const v = window[k];
+      if (v && (typeof v === "object" || typeof v === "function")) return v;
+    } catch (e) {}
+  }
+  return null;
+}
+
+function modelCandidates(mode, scale) {
+  const pkg = MODEL_PKG[mode];
+  return [
+    // current documented layout
+    "https://cdn.jsdelivr.net/npm/@upscalerjs/" + pkg + "@latest/dist/umd/" + scale + "x.min.js",
+    // all models for the package (larger, but always present)
+    "https://cdn.jsdelivr.net/npm/@upscalerjs/" + pkg + "@latest/dist/umd/index.min.js",
+    // older published layout, kept as a last resort
+    "https://cdn.jsdelivr.net/npm/@upscalerjs/" + pkg + "@1.0.0-beta.12/dist/umd/models/" + pkg + "/src/" + scale + "x/index.min.js"
+  ];
+}
+
+async function ensureAI(mode, scale, onStage) {
+  if (!window.tf) {
+    onStage("Loading TensorFlow.js runtime…");
+    await loadScript(CDN.tf, 90000);
+  }
+  if (!AI.backendTried) {
+    AI.backendTried = true;
+    let ok = false;
+    try { ok = await window.tf.setBackend("webgl"); } catch (e) { ok = false; }
+    if (!ok) { try { await window.tf.setBackend("cpu"); } catch (e) {} }
+    try { await window.tf.ready(); } catch (e) {}
+    AI.isWebGL = window.tf.getBackend() === "webgl";
+    if (!AI.isWebGL) {
+      toast("WebGL isn’t available here, so the CPU backend is being used — it works, just slower.", "info");
+    }
+  }
+  if (!window.Upscaler) {
+    onStage("Loading UpscalerJS…");
+    await loadScript(CDN.upscaler, 60000);
+  }
+  if (!resolveModel(mode, scale)) {
+    const size = mode === "best" ? "~40 MB" : "~15 MB";
+    onStage("Loading AI model (first time only, " + size + ")…");
+    const list = modelCandidates(mode, scale);
+    let lastErr = null;
+    for (let i = 0; i < list.length; i++) {
+      try {
+        await loadScript(list[i], 25000);          // 404s reject immediately
+        if (resolveModel(mode, scale)) return;
+      } catch (e) { lastErr = e; }
+    }
+    throw lastErr || new Error("Neural network could not be loaded");
+  }
+}
+
+async function getUpscaler(mode, scale, onStage) {
+  const key = mode + ":" + scale;
+  if (AI.instances[key]) return AI.instances[key];
+  await ensureAI(mode, scale, t => {
+    if (el.step) el.step.textContent = t;
+    if (onStage) onStage();          // cancels the "no progress yet" watchdog
+  });
+  const model = resolveModel(mode, scale);
+  if (!model) throw new Error("Model global missing");
+  const up = new window.Upscaler({ model: model });
+  AI.instances[key] = up;
+  return up;
+}
+
+function isAbort(err) {
+  return !!err && (err.name === "AbortError" || err.code === 20 || /abort|cancel/i.test(err.message || ""));
+}
+
+/* Runs the chosen engine and always returns a canvas. AI failures silently
+   degrade to the Classic resampler so the user still gets a result. */
+async function runEngine(srcCanvas, opts, onProg) {
+  const isAI = opts.mode !== "classic";
+  let usedAI = false;
+  let out = null;
+
+  if (isAI) {
+    try {
+      const up = await getUpscaler(opts.mode, opts.scale, opts.onTick);
+      const total = Math.max(1, Math.ceil(srcCanvas.width / 64) * Math.ceil(srcCanvas.height / 64));
+      const ctrl = opts.signal;
+      onProg(0.04, "Loading AI model (first time only, " + (opts.mode === "best" ? "~40 MB" : "~15 MB") + ")…");
+      const res = await up.upscale(srcCanvas, {
+        patchSize: 64,
+        padding: 4,
+        signal: ctrl ? ctrl.signal : undefined,
+        progress: p => {
+          let pct = Number(p) || 0;
+          if (pct > 1) pct = pct / 100;              // tolerate 0–100 style callbacks
+          pct = clamp(pct, 0, 1);
+          const tile = Math.min(total, Math.max(1, Math.ceil(pct * total)));
+          onProg(0.05 + pct * 0.9, "Upscaling tile " + tile + "/" + total + "…");
+          if (opts.onTick) opts.onTick();
+        }
+      });
+      if (ctrl && ctrl.signal.aborted) throw new DOMException("Aborted", "AbortError");
+      const src = typeof res === "string"
+        ? (res.indexOf("data:") === 0 ? res : "data:image/png;base64," + res)
+        : (res && (res.src || res.url));
+      if (!src) throw new Error("Empty result from model");
+      const img = new Image();
+      img.src = src;
+      await img.decode();
+      out = toCanvas(img, img.naturalWidth, img.naturalHeight);
+      if (opts.hasAlpha) recombineAlpha(out, srcCanvas);   // restore transparency the model drops
+      usedAI = true;
+    } catch (err) {
+      if (isAbort(err)) throw err;
+      console.warn("[PixelBoost] AI engine failed, falling back to Classic:", err);
+      throw err; // caller decides: first failure triggers an automatic Classic retry
+    }
+  }
+
+  if (!usedAI) {
+    onProg(0.05, "Step-wise resampling (2x stages)…");
+    out = await classicUpscale(srcCanvas, opts.scale, opts.sharpen, (p, step) => {
+      onProg(0.05 + p * 0.9, step || (p < 0.85 ? "Step-wise resampling (2x stages)…" : "Applying unsharp mask…"));
+    });
+  }
+
+  if (usedAI && opts.aiSharpen && opts.sharpen > 0) {
+    onProg(0.96, "Sharpening pass…");
+    await unsharpMask(out, opts.sharpen, p => onProg(0.96 + p * 0.04, "Sharpening pass…"));
+  }
+  return { canvas: out, engine: usedAI ? (opts.mode === "best" ? "Best AI · ESRGAN Medium" : "Fast AI · ESRGAN Slim") : (opts.mode === "classic" ? "Classic resampling" : "Classic resampling (AI fallback)") };
+}
+
+/* ===== PROGRESS ===== */
+let _lastSaidAt = -10;
+function setProgress(p, step) {
+  const pct = clamp(Math.round(p * 100), 0, 100);
+  if (el.fill) el.fill.style.width = pct + "%";
+  if (el.pct) el.pct.textContent = pct + "%";
+  if (el.bar) el.bar.setAttribute("aria-valuenow", String(pct));
+  if (step && el.step) el.step.textContent = step;
+  // polite announcements: at most once per 10% so screen readers aren't flooded
+  if (step && (pct === 100 || pct - _lastSaidAt >= 10)) {
+    _lastSaidAt = pct;
+    say(step + " " + pct + "%");
+  }
+}
+function markAdLive(on) {
+  const b = $("#ad-b");
+  if (b) b.classList.toggle("is-live", !!on);
+}
+
+/* ===== MAIN FLOW ===== */
+async function startUpscale() {
+  if (S.processing) return;
+  if (!S.srcCanvas) { toast("Upload an image first.", "error"); return; }
+  if (needsResize()) {
+    toast("This image is too large for the selected mode — use the Auto-resize button first.", "error");
+    refreshLimits(); return;
+  }
+
+  S.processing = true;
+  S.slowTipShown = false;
+  S.abort = new AbortController();
+  el.up.disabled = true;
+  el.up.setAttribute("aria-disabled", "true");
+  setState("progress");
+  markAdLive(true);
+
+  const label = S.mode === "fast" ? "Fast AI · ESRGAN Slim"
+    : S.mode === "best" ? "Best AI · ESRGAN Medium" : "Classic resampling";
+  el.eLabel.textContent = label + " · " + S.scale + "×";
+  el.pTitle.textContent = "Upscaling " + S.scale + "× with " + (S.mode === "classic" ? "the classic resampler" : "an ESRGAN neural network");
+  setProgress(0, "Preparing image…");
+
+  const t0 = performance.now();
+  let tickTimer = null;
+  // progress wrapper: also fires the "slow device" tip after 20 seconds
+  const prog = (p, step) => {
+    setProgress(p, step);
+    if (!S.slowTipShown && performance.now() - t0 > 20000) {
+      S.slowTipShown = true;
+      toast("Tip: Fast AI mode or 2x is much quicker on this device.", "info");
+    }
+  };
+  const opts = {
+    mode: S.mode, scale: S.scale, sharpen: S.sharpen, aiSharpen: S.aiSharpen,
+    hasAlpha: S.hasAlpha, signal: S.abort,
+    onTick: () => { if (tickTimer) { clearTimeout(tickTimer); tickTimer = null; } }
+  };
+  // If nothing reports progress for 4s we are almost certainly fetching weights.
+  tickTimer = setTimeout(() => {
+    if (S.processing) setProgress(0.03, "Downloading neural network weights (first time only) — please wait…");
+  }, 4000);
+
+  try {
+    let result;
+    try {
+      result = await runEngine(S.srcCanvas, opts, prog);
+    } catch (err) {
+      if (isAbort(err)) throw err;
+      // Automatic fallback: AI unavailable (offline / no WebGL / OOM) → Classic.
+      toast("The AI engine couldn’t run here — switching to the Classic resampler.", "info");
+      setProgress(0.1, "AI unavailable → Classic resampling…");
+      const canvas = await classicUpscale(S.srcCanvas, S.scale, S.sharpen, (p, step) => {
+        prog(0.1 + p * 0.9, step || "Classic resampling…");
+      });
+      result = { canvas: canvas, engine: "Classic resampling (AI fallback)" };
+    }
+    if (tickTimer) { clearTimeout(tickTimer); tickTimer = null; }
+
+    setProgress(0.99, "Encoding " + S.fmt.toUpperCase() + "…");
+    const blob = await encode(result.canvas, S.fmt, S.quality);
+    if (!blob) throw new Error("Could not encode the output image");
+    setProgress(1, "Done");
+    await showResult(blob, result.canvas, result.engine, performance.now() - t0);
+    toast("Done — " + result.engine + " in " + ((performance.now() - t0) / 1000).toFixed(1) + " s.", "ok");
+    say("Upscale complete. " + fmtPx(result.canvas.width, result.canvas.height) + " " + result.engine + ".");
+  } catch (err) {
+    if (tickTimer) clearTimeout(tickTimer);
+    if (isAbort(err)) {
+      toast("Cancelled — nothing was changed.", "info");
+      say("Upscaling cancelled.");
+      setState("work");
+    } else {
+      console.error(err);
+      toast("Something went wrong. Try Fast AI at 2x, or the Classic engine.", "error");
+      setState("work");
+    }
+  } finally {
+    S.processing = false;
+    S.abort = null;
+    el.up.disabled = false;
+    el.up.removeAttribute("aria-disabled");
+    markAdLive(false);
+    updateEstimate();
+  }
+}
+el.up.addEventListener("click", startUpscale);
+el.cancel.addEventListener("click", () => { if (S.abort) { try { S.abort.abort(); } catch (e) {} } });
+
+/* ===== ENCODE (with toDataURL fallback for older Safari) ===== */
+function encode(canvas, fmt, quality) {
+  return new Promise(resolve => {
+    const mime = mimeFor(fmt);
+    let target = canvas;
+    if (mime === "image/jpeg" && S.hasAlpha) {          // JPG cannot hold alpha: flatten on white
+      const f = document.createElement("canvas");
+      f.width = canvas.width; f.height = canvas.height;
+      const c = f.getContext("2d");
+      c.fillStyle = "#ffffff"; c.fillRect(0, 0, f.width, f.height);
+      c.drawImage(canvas, 0, 0);
+      target = f;
+    }
+    try {
+      target.toBlob(blob => {
+        if (blob) return resolve(blob);
+        try {
+          const d = target.toDataURL(mime, quality / 100);
+          const bin = atob(d.split(",")[1]);
+          const arr = new Uint8Array(bin.length);
+          for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          resolve(new Blob([arr], { type: mime }));
+        } catch (e) { resolve(null); }
+      }, mime, quality / 100);
+    } catch (e) { resolve(null); }
+  });
+}
+function extFor(f) { return f === "jpg" ? "jpg" : f === "webp" ? "webp" : "png"; }
+function outName() { return S.base + "_" + BRAND_FILE + "_" + S.scale + "x." + extFor(S.fmt); }
+
+/* ===== RESULT + COMPARISON SLIDER ===== */
+const cmp = { pos: 50, zoom: "fit" };
+function setPos(pct) {
+  cmp.pos = clamp(pct, 0, 100);
+  const c = $("#cmp");
+  c.style.setProperty("--pos", cmp.pos + "%");
+  const h = $("#cmp-handle");
+  h.setAttribute("aria-valuenow", String(Math.round(cmp.pos)));
+  h.setAttribute("aria-valuetext", Math.round(cmp.pos) + "% after");
+  $("#cmp-scale").textContent = cmp.zoom === "fit" ? "Fit" : "1:1 · " + Math.round(cmp.pos) + "%";
+}
+
+async function showResult(blob, outCanvas, engine, ms) {
+  if (S.result && S.result.url) { try { URL.revokeObjectURL(S.result.url); } catch (e) {} }
+  const url = URL.createObjectURL(blob);
+  S.result = { url: url, blob: blob, w: outCanvas.width, h: outCanvas.height, bytes: blob.size, ms: ms, engine: engine };
+
+  const before = $("#cmp-before"), after = $("#cmp-after");
+  before.src = S.objectUrl;
+  after.src = url;
+  try { await Promise.all([before.decode(), after.decode()]); } catch (e) {}
+  $("#cmp").style.setProperty("--nat-w", outCanvas.width + "px");
+  $("#cmp").style.setProperty("--nat-h", outCanvas.height + "px");
+
+  $("#result-name").textContent = outName();
+  $("#st-orig").textContent = fmtPx(S.w, S.h);
+  $("#st-new").textContent = fmtPx(outCanvas.width, outCanvas.height);
+  $("#st-size").textContent = fmtBytes(blob.size);
+  $("#st-time").textContent = (ms / 1000).toFixed(1) + " s";
+  $("#st-engine").textContent = engine;
+  $("#ios-hint").hidden = !isIOS;
+
+  setZoom("fit");
+  setPos(50);
+  setState("result");
+}
+
+/* pointer/touch/keyboard comparison + 100% pan */
+(function comparison() {
+  const stage = $("#cmp-stage"), handle = $("#cmp-handle");
+  let mode = null, startX = 0, startY = 0, sl = 0, st = 0;
+
+  const posFromEvent = e => {
+    const r = $("#cmp-canvas").getBoundingClientRect();
+    return ((e.clientX - r.left) / r.width) * 100;
+  };
+  handle.addEventListener("pointerdown", e => {
+    e.preventDefault(); e.stopPropagation();
+    mode = "divider";
+    handle.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener("pointerdown", e => {
+    if (e.target.closest(".cmp-handle")) return;
+    if (cmp.zoom === "fit") { mode = "divider"; stage.setPointerCapture(e.pointerId); setPos(posFromEvent(e)); }
+    else {
+      mode = "pan"; stage.setPointerCapture(e.pointerId);
+      startX = e.clientX; startY = e.clientY; sl = stage.scrollLeft; st = stage.scrollTop;
+    }
+  });
+  document.addEventListener("pointermove", e => {
+    if (!mode) return;
+    if (mode === "divider") setPos(posFromEvent(e));
+    else {
+      stage.scrollLeft = sl - (e.clientX - startX);
+      stage.scrollTop = st - (e.clientY - startY);
+    }
+  });
+  document.addEventListener("pointerup", () => { mode = null; });
+  document.addEventListener("pointercancel", () => { mode = null; });
+
+  handle.addEventListener("keydown", e => {
+    let d = 0;
+    if (e.key === "ArrowLeft" || e.key === "ArrowDown") d = -2;
+    else if (e.key === "ArrowRight" || e.key === "ArrowUp") d = 2;
+    else if (e.key === "Home") { e.preventDefault(); setPos(0); return; }
+    else if (e.key === "End") { e.preventDefault(); setPos(100); return; }
+    else return;
+    e.preventDefault();
+    setPos(cmp.pos + d);
+  });
+})();
+
+function setZoom(z) {
+  cmp.zoom = z;
+  $("#cmp").classList.toggle("zoom", z === "100");
+  $("#zoom-fit").setAttribute("aria-pressed", String(z === "fit"));
+  $("#zoom-100").setAttribute("aria-pressed", String(z === "100"));
+  setPos(cmp.pos);
+}
+$("#zoom-fit").addEventListener("click", () => setZoom("fit"));
+$("#zoom-100").addEventListener("click", () => setZoom("100"));
+
+/* ===== DOWNLOAD ===== */
+async function downloadResult() {
+  const r = S.result;
+  if (!r) return;
+  const name = outName();
+  const a = document.createElement("a");
+  const canDownload = "download" in a;
+  if (!canDownload || isIOS) {
+    window.open(r.url, "_blank");
+    $("#ios-hint").hidden = false;
+    toast("Long-press the image and choose “Save to Photos”.", "info");
+    return;
+  }
+  try {
+    a.href = r.url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    toast("Saved " + name, "ok");
+  } catch (e) {
+    window.open(r.url, "_blank");
+    toast("Your browser blocked the download — the image opened in a new tab instead.", "info");
+  }
+}
+$("#download-btn").addEventListener("click", downloadResult);
+
+$("#again-btn").addEventListener("click", () => {
+  if (S.result) { try { URL.revokeObjectURL(S.result.url); } catch (e) {} S.result = null; }
+  if (S.objectUrl) { try { URL.revokeObjectURL(S.objectUrl); } catch (e) {} S.objectUrl = null; }
+  S.file = null; S.srcCanvas = null; S.w = 0; S.h = 0; S.autoResized = false;
+  el.thumb.removeAttribute("src");
+  el.limit.innerHTML = "";
+  setState("drop");
+  el.dz.focus();
+  toast("Ready for another image.", "ok");
+  $("#tool-card").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "nearest" });
+});
+
+/* ============================================================================
+   BATCH QUEUE — up to 5 images, processed one at a time
+   ========================================================================== */
+function enqueue(files) {
+  files.forEach(f => {
+    if (S.queue.length >= 5) return;
+    if (S.queue.some(q => q.file.name === f.name && q.file.size === f.size)) return;
+    S.queue.push({ file: f, status: "queued", pct: 0, blob: null, url: null, out: null, engine: "" });
+  });
+  $("#queue").hidden = S.queue.length === 0;
+  renderQueue();
+}
+function paintQueueBar(index, pct) {
+  const bar = document.querySelector('#queue-list [data-qindex="' + index + '"] .q-bar i');
+  if (bar) bar.style.width = clamp(pct, 0, 100) + "%";
+}
+function renderQueue() {
+  const list = $("#queue-list");
+  list.innerHTML = "";
+  $("#queue-count").textContent = String(S.queue.length);
+  S.queue.forEach(item => {
+    if (!item.url) item.url = URL.createObjectURL(item.file);
+    const li = document.createElement("li");
+    li.className = "q-item";
+    li.dataset.qindex = String(S.queue.indexOf(item));
+    li.innerHTML =
+      '<img src="' + item.url + '" alt="">' +
+      '<div><div class="q-name"></div><div class="q-sub"></div>' +
+      '<div class="q-bar"><i style="width:' + item.pct + '%"></i></div></div>' +
+      '<div class="q-actions"><span class="q-status" data-s="' + item.status + '">' + item.status + '</span></div>';
+    li.querySelector(".q-name").textContent = item.file.name;
+    li.querySelector(".q-sub").textContent = item.out ? fmtPx(item.out.w, item.out.h) + " · " + fmtBytes(item.blob.size) : (item.status === "error" ? "failed" : "waiting");
+    const act = li.querySelector(".q-actions");
+    if (item.status === "done" && item.blob) {
+      const b = document.createElement("button");
+      b.className = "btn btn-ghost btn-sm"; b.type = "button"; b.textContent = "Download";
+      b.addEventListener("click", () => {
+        const a = document.createElement("a");
+        if ("download" in a && !isIOS && item.blobUrl) {
+          a.href = item.blobUrl;
+          a.download = item.file.name.replace(/\.[^.]+$/, "") + "_" + BRAND_FILE + "_" + S.scale + "x." + extFor(S.fmt);
+          document.body.appendChild(a); a.click(); a.remove();
+        } else if (item.blobUrl) window.open(item.blobUrl, "_blank");
+      });
+      act.appendChild(b);
+    }
+    list.appendChild(li);
+  });
+  $("#queue-all").disabled = !S.queue.some(q => q.status === "done");
+  $("#queue-run").disabled = S.processing || !S.queue.some(q => q.status === "queued");
+}
+
+async function processQueue() {
+  const pending = S.queue.filter(q => q.status === "queued");
+  if (!pending.length) return;
+  if (S.processing) { toast("Finish the current image first.", "error"); return; }
+  if (needsResize()) { toast("Auto-resize the current image before processing the queue.", "error"); return; }
+
+  S.processing = true;
+  el.up.disabled = true;
+  $("#queue-run").disabled = true;
+  for (let i = 0; i < pending.length; i++) {
+    const item = pending[i];
+    const qi = S.queue.indexOf(item);
+    item.status = "processing"; item.pct = 0; renderQueue();
+    try {
+      const dec = await decodeFile(item.file);
+      const canvas = toCanvas(dec.source, dec.w, dec.h);
+      const hasAlpha = await detectAlpha(canvas);
+      if (dec.source.close) { try { dec.source.close(); } catch (e) {} }
+      if (dec.revocable) { try { URL.revokeObjectURL(dec.url); } catch (e) {} }
+
+      setState("progress");
+      el.eLabel.textContent = "Batch · " + (S.mode === "classic" ? "Classic" : S.mode === "best" ? "Best AI" : "Fast AI") + " · " + S.scale + "×";
+      el.pTitle.textContent = "Processing " + (i + 1) + " of " + pending.length;
+      markAdLive(true);
+      const ctrl = new AbortController();
+      S.abort = ctrl;
+      const res = await runEngine(canvas, {
+        mode: S.mode, scale: S.scale, sharpen: S.sharpen, aiSharpen: S.aiSharpen,
+        hasAlpha: hasAlpha, signal: ctrl, onTick: () => {}
+      }, (p, step) => {
+        item.pct = clamp(Math.round(p * 100), 0, 100);
+        paintQueueBar(qi, item.pct);
+        setProgress(p, step);
+      });
+      const blob = await encode(res.canvas, S.fmt, S.quality);
+      item.blob = blob;
+      item.blobUrl = blob ? URL.createObjectURL(blob) : null;
+      item.out = { w: res.canvas.width, h: res.canvas.height };
+      item.engine = res.engine;
+      item.status = blob ? "done" : "error";
+      item.pct = 100;
+    } catch (e) {
+      item.status = isAbort(e) ? "queued" : "error";
+      if (isAbort(e)) { renderQueue(); break; }
+      console.warn(e);
+    } finally {
+      S.abort = null;
+      renderQueue();
+    }
+  }
+  markAdLive(false);
+  S.processing = false;
+  el.up.disabled = false;
+  setState("work");
+  renderQueue();
+  toast("Batch finished — " + S.queue.filter(q => q.status === "done").length + " image(s) ready.", "ok");
+}
+$("#queue-run").addEventListener("click", processQueue);
+$("#queue-all").addEventListener("click", async () => {
+  const done = S.queue.filter(q => q.status === "done");
+  for (let i = 0; i < done.length; i++) {
+    const item = done[i];
+    const a = document.createElement("a");
+    const name = item.file.name.replace(/\.[^.]+$/, "") + "_" + BRAND_FILE + "_" + S.scale + "x." + extFor(S.fmt);
+    if ("download" in a && !isIOS) {
+      a.href = item.blobUrl; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+    } else window.open(item.blobUrl, "_blank");
+    await new Promise(r => setTimeout(r, 450));   // sequential downloads, no zip library
+  }
+  toast("Downloaded " + done.length + " file(s).", "ok");
+});
+
+/* ===== INIT =====
+   The page starts on the drop zone; nothing above this line needs the AI runtime,
+   so first paint is unaffected by TensorFlow.js, the models or any ad code. */
+setState("drop");
+updateEstimate();
+
+</script>
+</body>
+</html>
